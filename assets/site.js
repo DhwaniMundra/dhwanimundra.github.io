@@ -70,7 +70,24 @@ if (typeof dialog.showModal === "function") {
   const photo = dialog.querySelector("#large-image");
   const caption = dialog.querySelector("#image-caption");
   const close = dialog.querySelector(".close-dialog");
+  const scale = dialog.querySelector(".image-scale");
+  const stage = dialog.querySelector("#image-stage");
   let opener;
+  function updateScaleControl() {
+    if (!dialog.open || !photo.naturalWidth) return;
+    dialog.style.setProperty("--image-width", Math.max(290, photo.naturalWidth + 16) + "px");
+    scale.hidden = !stage.hasAttribute("data-actual") && photo.clientWidth >= photo.naturalWidth;
+  }
+  photo.addEventListener("load", updateScaleControl);
+  window.addEventListener("resize", updateScaleControl);
+  scale.addEventListener("click", () => {
+    const actual = stage.toggleAttribute("data-actual");
+    stage.tabIndex = actual ? 0 : -1;
+    scale.textContent = actual ? "Fit image" : "View actual size";
+    stage.scrollTo(0, 0);
+    if (actual) stage.focus({preventScroll: true});
+    else updateScaleControl();
+  });
   for (const link of document.querySelectorAll(".enlarge")) {
     link.addEventListener("click", event => {
       if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -80,20 +97,20 @@ if (typeof dialog.showModal === "function") {
       photo.alt = link.querySelector("img").alt;
       caption.textContent = link.dataset.caption || photo.alt;
       dialog.showModal();
+      updateScaleControl();
       close.focus();
     });
   }
-  dialog.addEventListener("keydown", event => {
-    if (event.key === "Tab") {
-      event.preventDefault();
-      close.focus();
-    }
-  });
   close.addEventListener("click", () => dialog.close());
   dialog.addEventListener("click", event => {
     if (event.target === dialog) dialog.close();
   });
   dialog.addEventListener("close", () => {
+    stage.removeAttribute("data-actual");
+    stage.tabIndex = -1;
+    scale.textContent = "View actual size";
+    scale.hidden = true;
+    dialog.style.removeProperty("--image-width");
     photo.removeAttribute("src");
     opener?.focus({preventScroll: true});
   });
