@@ -7,6 +7,64 @@ if (window.location.protocol === "file:") {
     }
   }
 }
+
+// Start from a readable picture sequence. Only collapse it once its controls exist.
+for (const viewer of document.querySelectorAll("[data-viewer]")) {
+  const sequence = viewer.querySelector(".process-steps");
+  const panels = Array.from(sequence.children);
+  if (panels.length < 2) continue;
+  const tabs = document.createElement("div");
+  tabs.className = "view-choices";
+  tabs.setAttribute("role", "tablist");
+  tabs.setAttribute("aria-labelledby", viewer.getAttribute("aria-labelledby"));
+  const buttons = panels.map((panel, index) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.id = "view-choice-" + index;
+    button.textContent = panel.dataset.label;
+    button.setAttribute("role", "tab");
+    panel.id = "view-panel-" + index;
+    panel.setAttribute("role", "tabpanel");
+    panel.setAttribute("aria-labelledby", button.id);
+    button.setAttribute("aria-controls", panel.id);
+    tabs.append(button);
+    return button;
+  });
+  const region = viewer.querySelector(".figure-region");
+  function show(selected) {
+    panels.forEach((panel, index) => {
+      const active = index === selected;
+      panel.hidden = !active;
+      buttons[index].tabIndex = active ? 0 : -1;
+      buttons[index].setAttribute("aria-selected", String(active));
+    });
+    if (region && panels[selected].dataset.region) {
+      const [left, top, width, height] = panels[selected].dataset.region.split(" ");
+      Object.assign(region.style, {left: left + "%", top: top + "%", width: width + "%", height: height + "%"});
+    }
+  }
+  buttons.forEach((button, index) => {
+    button.addEventListener("click", () => show(index));
+    button.addEventListener("keydown", event => {
+      let next = index;
+      switch (event.key) {
+        case "ArrowLeft": next = (index + buttons.length - 1) % buttons.length; break;
+        case "ArrowRight": next = (index + 1) % buttons.length; break;
+        case "Home": next = 0; break;
+        case "End": next = buttons.length - 1; break;
+        default: return;
+      }
+      event.preventDefault();
+      show(next);
+      buttons[next].focus();
+    });
+  });
+  sequence.setAttribute("role", "presentation");
+  viewer.querySelector(".process-art").before(tabs);
+  viewer.classList.add("has-choices");
+  show(0);
+}
+
 const dialog = document.querySelector("#image-dialog");
 if (typeof dialog.showModal === "function") {
   const photo = dialog.querySelector("#large-image");
