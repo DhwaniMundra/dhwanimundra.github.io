@@ -99,3 +99,85 @@ footer>a:last-child{text-decoration:none}footer>a:last-child:hover{text-decorati
 .project-hero .enlarge{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
 .project-hero figcaption{font-size:13px;color:var(--muted);line-height:1.4;padding:10px 16px;background:#fff}
 .case-facts>div:only-child{grid-column:1 / -1}
+.hero-image {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  background: var(--white);
+  text-decoration: none;
+}
+.hero-frame { position: relative; overflow: hidden; }
+.hero-image .photo-caption {
+  position: static;
+  max-width: none;
+  border-radius: 0;
+  background: var(--white);
+  padding: 12px 18px;
+}
+@media (max-width: 620px) {
+  .hero-image { height: clamp(235px, 69vw, 345px); }
+  .hero-image .photo-caption { padding: 9px 13px; }
+}
+.process {
+  margin: 0 0 clamp(30px, 4vw, 56px);
+}
+.process h2 {
+  max-width: 30ch;
+  margin-bottom: 18px;
+  font-size: clamp(35px, 3.8vw, 62px);
+  letter-spacing: -.035em;
+}
+.process-steps {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: 12px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.process-steps li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border-radius: 19px;
+  background: var(--white);
+}
+.process-steps .enlarge {
+  display: grid;
+  place-items: center;
+  height: clamp(175px, 17vw, 265px);
+  background: #faf9f5;
+  border-radius: 19px 19px 0 0;
+}
+.process-steps img {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+}
+.process-caption { padding: 17px 19px 22px; }
+.process-caption h3 { font-size: clamp(26px, 2.25vw, 37px); letter-spacing: -.02em; }
+.process-caption p { margin-top: 9px; color: var(--muted); font-size: 14px; line-height: 1.5; }
+@media (min-width: 851px) {
+  .process-steps.sequence { gap: 28px; }
+  .sequence li + li::before {
+    content: "→";
+    position: absolute;
+    left: -26px;
+    top: clamp(77px, 7.7vw, 117px);
+    width: 24px;
+    color: var(--muted);
+    font-size: 20px;
+    text-align: center;
+  }
+}
+@media (min-width: 621px) and (max-width: 850px) {
+  .process-steps:has(li:nth-child(4)) { grid-auto-flow: row; grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 620px) {
+  .process-steps { grid-auto-flow: row; gap: 12px; }
+  .process-steps .enlarge { height: clamp(165px, 50vw, 270px); }
+  .process-caption { padding: 13px 16px 18px; }
+  .process-caption h3 { font-size: 28px; }
+}
