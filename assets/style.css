@@ -31,7 +31,7 @@ h1,h2,h3,h4{font-family:var(--sans);font-weight:600;font-stretch:80%;line-height
 .shell{width:min(100% - clamp(32px,8vw,128px),1280px);margin:auto}
 
 /* Small labels: places, years, figure numbers */
-.profession,.entry-meta,.entry-kind,.note-place,.place,.chapter-mark,.facts dt,.project-role dt,.cv-when,.cv-group h2,.crumb,.file-kind,.next-project span:first-child,.placeholder strong{
+.profession,.entry-meta,.entry-kind,.note-place,.place,.chapter-mark,.facts dt,.project-role dt,.crumb,.file-kind,.next-project span:first-child,.placeholder strong{
   font-family:var(--sans);font-size:.8125rem;font-weight:500;font-stretch:100%;letter-spacing:.07em;text-transform:uppercase;line-height:1.35
 }
 
@@ -54,13 +54,19 @@ h1,h2,h3,h4{font-family:var(--sans);font-weight:600;font-stretch:80%;line-height
 .photo-caption,.plate figcaption,.project-hero figcaption,.about-photo figcaption{font-family:var(--sans);font-size:.9375rem;line-height:1.4;color:var(--muted);padding:10px 0 0;max-width:68ch}
 .place{display:block;color:var(--ink);margin-bottom:2px}
 
-/* Three notes from the work */
+/* What people said about the work */
 .notes{border-top:1px solid var(--rule);padding:22px 0 clamp(40px,5.5vw,84px)}
 .notes h2{font-size:.8125rem;font-weight:500;font-stretch:100%;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-bottom:22px}
 .notes ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap) clamp(24px,4vw,64px)}
 .notes li{display:flex;flex-direction:column;align-items:flex-start;border-left:3px solid var(--marigold);padding-left:18px}
 .note-place{color:var(--indigo)}
 .note-text{font-style:italic;font-size:clamp(1.125rem,1.45vw,1.3125rem);line-height:1.45;margin:10px 0 14px}
+.quote .note-text{margin-top:0}
+.quote{margin:0 0 14px}
+.quote blockquote{margin:0}
+.quote figcaption{display:flex;flex-direction:column;gap:2px}
+.note-when{font-family:var(--sans);font-size:.9375rem;color:var(--muted)}
+.notes .placeholder{margin-top:var(--gap);min-height:0}
 .notes a{margin-top:auto;font-family:var(--sans);font-size:1rem;font-weight:500}
 
 /* Work index */
@@ -89,11 +95,6 @@ h1,h2,h3,h4{font-family:var(--sans);font-weight:600;font-stretch:80%;line-height
 .entry:hover h4{background-size:100% .28em}
 .entry-line{margin-top:8px;max-width:46ch;font-size:1.0625rem;line-height:1.5}
 .entry-kind{margin-top:9px;color:var(--muted);letter-spacing:.04em;text-transform:none;font-size:.9375rem}
-.lead-entry{grid-column:1 / -1;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);column-gap:clamp(22px,3vw,44px);align-content:start}
-.lead-entry .thumb{grid-row:1 / span 6}
-.lead-entry .entry-meta{margin-top:0}
-.lead-entry h4{justify-self:start;font-size:clamp(2rem,3.3vw,3.2rem)}
-.lead-entry .entry-line{font-size:1.125rem}
 
 /* Footer */
 footer{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 40px;border-top:3px solid var(--rule);margin-top:clamp(40px,6vw,90px);padding:22px 0 36px;font-family:var(--sans);font-size:1rem}
@@ -189,6 +190,10 @@ footer{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 40px;borde
 .decision-table thead th{font:500 .8125rem/1.35 var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--muted);border-top:1px solid var(--rule)}
 .decision-table tbody th{width:26%;font-family:var(--sans);font-weight:550}
 .decision-figure .plates{margin-top:var(--gap)}
+/* Pages Dhwani designed for her PDF portfolio, shown whole */
+.boards .plates{margin-top:0}
+.boards .plate:last-child:nth-child(odd):not(:only-child){grid-column:auto}
+.boards .plate img,.boards .plates:has(.plate:nth-child(2)) .plate img,.boards .plates:has(.plate:nth-child(2)) .plate:last-child:nth-child(odd) img{height:auto;max-height:none}
 
 .project-outcome{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:baseline;gap:var(--gap) clamp(28px,5vw,80px);border-top:3px solid var(--rule);padding:22px 0 clamp(30px,4vw,56px)}
 .project-outcome h2{font-size:clamp(1.9rem,3.1vw,3rem);font-stretch:80%}
@@ -202,22 +207,16 @@ footer{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 40px;borde
 .next-project strong{font-size:clamp(1.5rem,2.4vw,2.2rem);font-weight:600;font-stretch:80%;line-height:1.1}
 
 /* About */
-.about-page{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1fr);gap:var(--gap) clamp(30px,6vw,96px);padding:clamp(30px,5vw,76px) 0 clamp(36px,5vw,76px);align-items:start}
-.about-copy h1{font-size:clamp(2.8rem,7.4vw,7rem);font-stretch:76%;font-weight:650;line-height:.94;margin-bottom:26px}
+.about{border-top:3px solid var(--rule);margin-top:clamp(22px,3vw,40px);scroll-margin-top:1.25rem;display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1fr);gap:var(--gap) clamp(30px,6vw,96px);padding:clamp(26px,3.4vw,48px) 0 0;align-items:start}
+.about-copy h2{font-size:clamp(2.6rem,6vw,5.5rem);font-stretch:76%;font-weight:650;line-height:.94;margin-bottom:22px}
 .about-copy p{max-width:56ch;margin:0 0 16px;font-size:clamp(1.125rem,1.4vw,1.25rem);line-height:1.6}
-.about-lead{font-style:italic}
+.about-copy .about-lead{font-family:var(--sans);font-weight:600;font-size:clamp(1.5rem,2.2vw,2rem);line-height:1.2;margin-bottom:12px}
 .about-photo img{width:100%;height:auto;background:var(--white);border:1px solid var(--line)}
 .name-note{margin-top:22px;border-left:3px solid var(--marigold);padding-left:14px;font-style:italic;font-size:1.125rem;max-width:26ch}
 .about-action{margin-top:26px;font-family:var(--sans);font-weight:500}
-.about-action a{text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px}
+.about-action a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;background:var(--ink);color:var(--paper);padding:12px 20px}
+.about-action a:hover{background:var(--indigo);color:var(--paper)}
 .file-kind{font-size:.75rem;border:1px solid currentColor;padding:1px 5px;margin-left:4px}
-.cv{columns:2;column-gap:clamp(30px,6vw,96px);border-top:3px solid var(--rule);padding-top:22px}
-.cv-group{break-inside:avoid;margin-bottom:clamp(30px,4vw,56px)}
-.cv-group h2{color:var(--indigo);font-weight:600;margin-bottom:10px}
-.cv li{display:grid;grid-template-columns:minmax(6.5em,.36fr) minmax(0,1fr);column-gap:16px;padding:10px 0;border-top:1px solid var(--line);font-family:var(--sans);font-size:1.0625rem;line-height:1.35}
-.cv-when{color:var(--muted);padding-top:.25em;letter-spacing:.04em}
-.cv-what{font-weight:550}
-.cv-where{grid-column:2;color:var(--muted)}
 
 /* Sketchbook shelf */
 .personal .project-head{grid-template-columns:1fr}
@@ -257,9 +256,8 @@ footer{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 40px;borde
   .process-steps:has(li:nth-child(3)){grid-auto-flow:row;grid-template-columns:1fr 1fr}
   .has-choices .process-steps li{grid-template-columns:1fr;gap:16px}
   .has-choices .process-art:has(.figure-overview){grid-template-columns:1fr}
-  .about-page{grid-template-columns:1fr}
-  .about-side{order:2;max-width:420px}
-  .cv{columns:1}
+  .about{grid-template-columns:1fr}
+  .about-side{max-width:520px}
   .shelf{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:620px){
@@ -269,8 +267,6 @@ footer{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 40px;borde
   .identity{font-size:1.125rem;gap:9px}
   .masthead nav{gap:18px;font-size:1rem}
   .cards{grid-template-columns:1fr}
-  .lead-entry{display:block}
-  .lead-entry .entry-meta{margin-top:13px}
   .plates,.decision-tiles,.decision-steps{grid-template-columns:1fr}
   .plates:has(.plate:nth-child(2)) .plate img{height:auto;max-height:320px}
   .process-steps,.process-steps:has(li:nth-child(3)){grid-auto-flow:row;grid-template-columns:1fr}
@@ -280,8 +276,6 @@ footer{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 40px;borde
   .decision-table{font-size:.9375rem}
   .decision-table :is(th,td){padding:10px 10px 10px 0;overflow-wrap:anywhere}
   footer{grid-template-columns:1fr}
-  .cv li{grid-template-columns:1fr}
-  .cv-where{grid-column:1}
   .shelf{grid-template-columns:1fr}
   .case-navigation{align-items:flex-end}
 }
