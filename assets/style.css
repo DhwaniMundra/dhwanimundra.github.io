@@ -265,3 +265,29 @@ footer>a:last-child{text-decoration:none}footer>a:last-child:hover{text-decorati
   .masthead { gap: 8px; }
   .masthead nav a { padding-inline: 7px; }
 }
+
+/* The About page. It uses the white panel that used to close the homepage. */
+.about-page { margin-top: 0; min-height: min(62vh, 640px); align-items: start; }
+.about h1 { max-width: none; margin: 0; font-size: clamp(52px, 6.5vw, 97px); letter-spacing: -.047em; line-height: .94; }
+.about .about-lead { margin-bottom: 26px; max-width: 34ch; }
+.about-lead strong { font-size: clamp(19px, 1.75vw, 25px); line-height: 1.3; font-weight: 650; letter-spacing: -.012em; }
+.about .about-action { margin-top: 30px; }
+.about-action .pill { margin-top: 0; gap: 10px; min-height: 44px; }
+.file-kind { font-size: 11px; font-weight: 600; letter-spacing: .06em; border: 1px solid rgba(255, 255, 255, .55); border-radius: 6px; padding: 1px 6px; }
+.masthead nav a[aria-current="page"] { background: var(--ink); color: var(--white); }
+
+/* The footer, the same on every page: the name in English and Hindi, then email, LinkedIn and Behance. */
+footer { flex-wrap: wrap; row-gap: 12px; }
+footer .identity { gap: 9px; flex-wrap: wrap; }
+.name-divider { opacity: .6; font-weight: 400; }
+footer [lang="hi"] { font-family: "Nirmala UI", "Kohinoor Devanagari", "Noto Sans Devanagari", "Mangal", sans-serif; font-weight: 600; letter-spacing: 0; }
+.footer-links { display: flex; flex-wrap: wrap; gap: 6px 24px; }
+.footer-links a { text-decoration: none; }
+.footer-links a:hover { text-decoration: underline; }
+footer :focus-visible { outline-color: #fff; }
+
+@media (max-width: 620px) {
+  .about-page { min-height: 0; }
+  .about h1 { font-size: clamp(44px, 12vw, 62px); margin-bottom: 18px; }
+  .footer-links { gap: 6px 18px; }
+}
