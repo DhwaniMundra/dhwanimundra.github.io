@@ -206,6 +206,29 @@ footer{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 40px;borde
 .next-project span:first-child{color:var(--muted)}
 .next-project strong{font-size:clamp(1.5rem,2.4vw,2.2rem);font-weight:600;font-stretch:80%;line-height:1.1}
 
+/* A project page in the colors of its own source: a full-width band behind the title */
+.themed .project-head{background:var(--tint);box-shadow:0 0 0 100vmax var(--tint);clip-path:inset(0 -100vmax);margin-top:18px;padding-top:clamp(26px,4vw,56px);padding-bottom:clamp(26px,4vw,56px);margin-bottom:clamp(24px,3vw,44px)}
+.themed .journal-section h2,.themed .decision-figure h2,.themed .process h2{background:linear-gradient(var(--marigold),var(--marigold)) no-repeat 0 100%/2.2em .16em;padding-bottom:.28em}
+.dark-head .project-head{color:var(--head-ink)}
+.dark-head .project-head :is(.profession,.facts dt,.project-role dt){color:inherit;opacity:.78}
+.dark-head .project-facts{border-top-color:currentColor}
+.dark-head .project-role{border-top-color:color-mix(in srgb,currentColor 40%,transparent)}
+.dark-head .project-head a:hover{color:var(--marigold)}
+.dark-head .project-head h1{color:var(--marigold)}
+.boards + .boards{margin-top:0}
+.boards.wide .plates{grid-template-columns:1fr}
+
+/* Timeline */
+.timeline{border-top:3px solid var(--rule);margin-top:clamp(22px,3vw,40px);padding:16px 0 clamp(30px,4vw,56px);scroll-margin-top:1.25rem}
+.timeline h2{font-size:clamp(2.6rem,6vw,5.5rem);font-stretch:76%;font-weight:650;margin-bottom:clamp(18px,2.4vw,32px)}
+.timeline ol{columns:2;column-gap:clamp(30px,6vw,96px)}
+.timeline li{break-inside:avoid;display:grid;grid-template-columns:minmax(7.5em,.34fr) minmax(0,1fr);column-gap:16px;padding:11px 0;border-top:1px solid var(--line);font-family:var(--sans);font-size:1.0625rem;line-height:1.35}
+.time-when{color:var(--indigo);font-size:.8125rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase;padding-top:.3em}
+.time-what{font-weight:550}
+.time-what a{text-decoration:none;border-bottom:1px solid var(--line)}
+.time-what a:hover{border-bottom-color:var(--indigo)}
+.time-where{grid-column:2;color:var(--muted)}
+
 /* About */
 .about{border-top:3px solid var(--rule);margin-top:clamp(22px,3vw,40px);scroll-margin-top:1.25rem;display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1fr);gap:var(--gap) clamp(30px,6vw,96px);padding:clamp(26px,3.4vw,48px) 0 0;align-items:start}
 .about-copy h2{font-size:clamp(2.6rem,6vw,5.5rem);font-stretch:76%;font-weight:650;line-height:.94;margin-bottom:22px}
@@ -257,6 +280,7 @@ footer{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 40px;borde
   .has-choices .process-steps li{grid-template-columns:1fr;gap:16px}
   .has-choices .process-art:has(.figure-overview){grid-template-columns:1fr}
   .about{grid-template-columns:1fr}
+  .timeline ol{columns:1}
   .about-side{max-width:520px}
   .shelf{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
