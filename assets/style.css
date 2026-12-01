@@ -45,20 +45,18 @@ h1,h2,h3,h4{font-family:var(--sans);font-weight:600;font-stretch:80%;line-height
 .masthead nav a[aria-current]{border-bottom-color:var(--ink)}
 
 /* Homepage opening */
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);grid-template-areas:"intro photo" "about photo";gap:clamp(24px,2.5vw,36px) clamp(24px,5vw,80px);align-items:start;padding:clamp(30px,5vw,76px) 0 clamp(30px,4.4vw,64px)}
-.hero-copy{grid-area:intro}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(24px,2.5vw,36px) clamp(24px,5vw,80px);align-items:start;padding:clamp(30px,5vw,76px) 0 clamp(30px,4.4vw,64px)}
 .profession{color:var(--muted)}
-.hero h1{font-size:clamp(2.5rem,4.4vw,4rem);font-weight:600;font-stretch:78%;line-height:1.02;margin-top:14px;max-width:20ch}
+.hero h1{display:flex;align-items:center;gap:.3em;font-size:clamp(2rem,3vw,3rem);margin-top:12px}
+.hero h1 img{width:.8em;height:.8em}
 .intro{margin-top:20px;max-width:45ch;font-size:clamp(1.125rem,1.4vw,1.25rem);line-height:1.5}
-.about-home{grid-area:about;max-width:62ch}
-.about-home h2{display:flex;align-items:center;gap:.35em;font-size:1.75rem}
+.about-home{max-width:62ch}
 .about-lead{margin-top:12px;font-family:var(--sans);line-height:1.48}
 .bio{margin-top:10px;max-width:52ch}
 .bio summary{width:fit-content;padding:8px 0;cursor:pointer;color:var(--indigo);font:500 1rem/1.4 var(--sans)}
 .bio summary:hover{text-decoration:underline}
 .bio p{margin-top:10px;line-height:1.5}
 .bio .name-note{color:var(--muted);font-style:italic}
-.hero-image{grid-area:photo}
 .hero-frame img{width:100%;height:auto}
 .photo-caption,.plate figcaption,.project-hero figcaption{font-family:var(--sans);font-size:.9375rem;line-height:1.4;color:var(--muted);padding:10px 0 0;max-width:68ch}
 .place{display:block;color:var(--ink);margin-bottom:2px}
@@ -266,7 +264,7 @@ footer{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 40px;borde
 #image-caption{max-width:86ch;font-family:var(--sans);font-size:.9375rem;line-height:1.45;margin:10px 8px 6px}
 
 @media(max-width:900px){
-  .hero{grid-template-columns:1fr;grid-template-areas:"intro" "photo" "about"}
+  .hero{grid-template-columns:1fr}
   .notes ol{grid-template-columns:1fr}
   .chapter{grid-template-columns:1fr}
   .chapter-opening{position:static}
