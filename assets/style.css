@@ -47,7 +47,7 @@ h1,h2,h3,h4{font-family:var(--sans);font-weight:600;font-stretch:80%;line-height
 /* Homepage opening */
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(24px,5vw,80px);align-items:start;padding:clamp(30px,5vw,76px) 0 clamp(30px,4.4vw,64px)}
 .profession{color:var(--muted)}
-.hero h1{font-size:clamp(2.35rem,4.9vw,4.9rem);font-weight:600;font-stretch:78%;line-height:1;margin-top:18px;max-width:16ch}
+.hero h1{font-size:clamp(1.5rem,3vw,2.8rem);font-weight:600;font-stretch:78%;line-height:1.08;margin-top:18px;max-width:32ch}
 .intro{margin-top:22px;max-width:44ch;font-size:1.1875rem}
 .hero-image{align-self:start}
 .hero-frame img{width:100%;height:auto}
