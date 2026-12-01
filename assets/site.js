@@ -93,6 +93,12 @@ if (typeof dialog.showModal === "function") {
       if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
       opener = link;
+      stage.removeAttribute("data-actual");
+      stage.tabIndex = -1;
+      stage.scrollTo(0, 0);
+      scale.textContent = "View actual size";
+      scale.hidden = true;
+      dialog.style.removeProperty("--image-width");
       photo.src = link.href;
       photo.alt = link.querySelector("img").alt;
       caption.textContent = link.dataset.caption || photo.alt;
@@ -106,11 +112,8 @@ if (typeof dialog.showModal === "function") {
     if (event.target === dialog) dialog.close();
   });
   dialog.addEventListener("close", () => {
-    stage.removeAttribute("data-actual");
-    stage.tabIndex = -1;
-    scale.textContent = "View actual size";
-    scale.hidden = true;
-    dialog.style.removeProperty("--image-width");
+    // A previous close event can arrive after the next image has opened.
+    if (dialog.open) return;
     photo.removeAttribute("src");
     opener?.focus({preventScroll: true});
   });
