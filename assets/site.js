@@ -115,6 +115,9 @@ if (typeof dialog.showModal === "function") {
     // A previous close event can arrive after the next image has opened.
     if (dialog.open) return;
     photo.removeAttribute("src");
-    opener?.focus({preventScroll: true});
+    // The reader may already have moved to the next image before this event runs.
+    if (document.activeElement === document.body || dialog.contains(document.activeElement)) {
+      opener?.focus({preventScroll: true});
+    }
   });
 }
