@@ -1,0 +1,129 @@
+.sketchbook-head {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 18px 24px;
+  padding: clamp(28px, 4vw, 56px) 0 clamp(24px, 3vw, 40px);
+}
+.sketchbook-head h1 {
+  font: italic 400 clamp(3.25rem, 8vw, 7.25rem)/1 var(--serif);
+  letter-spacing: -.045em;
+}
+.sketchbook-head p {
+  margin-top: 10px;
+  color: var(--muted);
+  font: 400 clamp(1.05rem, 1.5vw, 1.25rem)/1.45 var(--sans);
+}
+.shuffle {
+  flex: none;
+  padding: 8px 16px;
+  min-height: 44px;
+  background: transparent;
+  border: 1px solid var(--indigo);
+  color: var(--indigo);
+  cursor: pointer;
+  font: 500 1.0625rem/1.2 var(--sans);
+}
+.shuffle:hover, .shuffle:focus-visible { background: var(--indigo); color: var(--white); }
+.shuffle-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* Different spans, offsets and angles let the prints keep the proportions of the original work. */
+.sketchbook .worktable {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: center;
+  gap: clamp(28px, 3vw, 56px) clamp(12px, 2.2vw, 33px);
+  padding: clamp(30px, 4vw, 64px) clamp(22px, 4vw, 62px) clamp(44px, 5vw, 80px);
+  background-color: #e6e7df;
+  background-image: radial-gradient(#40504435 .7px, transparent .9px);
+  background-size: 13px 13px;
+}
+.scrap {
+  --angle: -3deg;
+  min-width: 0;
+  grid-column: span 4;
+  position: relative;
+  transform: rotate(var(--angle));
+  transition: transform .16s ease;
+}
+.scrap:nth-child(6n+1) { --angle: -4deg; margin: 0 4% 0 0; }
+.scrap:nth-child(6n+2) { --angle: 2.5deg; grid-column: span 5; margin-top: 2rem; }
+.scrap:nth-child(6n+3) { --angle: -3deg; grid-column: span 3; margin: 0 2% 1rem; }
+.scrap:nth-child(6n+4) { --angle: 3.5deg; grid-column: span 3; align-self: start; }
+.scrap:nth-child(6n+5) { --angle: -2deg; grid-column: span 5; margin-top: 1.25rem; }
+.scrap:nth-child(6n+6) { --angle: 4deg; margin: 0 3%; }
+.scrap figure {
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+  padding: clamp(9px, 1vw, 15px);
+  background: #fffef8;
+  box-shadow: 0 1px 2px #38392138, 0 7px 14px -6px #36382b54;
+}
+.scrap:nth-child(4n+1) figure::before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  left: 37%;
+  width: clamp(48px, 5vw, 70px);
+  height: 18px;
+  background: #e8d9aeab;
+  transform: rotate(-6deg);
+  z-index: 1;
+  pointer-events: none;
+}
+.scrap .enlarge { background: #fffef8; }
+.scrap .enlarge img {
+  margin-inline: auto;
+  width: auto;
+  max-width: 100%;
+  max-height: clamp(230px, 24vw, 340px);
+  object-fit: contain;
+}
+.scrap figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 3px 12px;
+  padding-top: 10px;
+}
+.scrap h2 {
+  font: 400 clamp(1.05rem, 1.5vw, 1.35rem)/1.2 var(--serif);
+  text-wrap: initial;
+}
+.scrap-project {
+  min-height: 24px;
+  font: 500 .95rem/1.5 var(--sans);
+  color: var(--indigo);
+  text-decoration: underline;
+}
+.scrap:focus-within { z-index: 1; transform: rotate(0); }
+@media (hover: hover) {
+  .scrap:hover { z-index: 1; transform: translateY(-3px) rotate(0); }
+}
+@media (min-width: 621px) and (max-width: 950px) {
+  .sketchbook .worktable { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 30px; }
+  .worktable .scrap:nth-child(n) { grid-column: auto; align-self: center; margin: 0; }
+  .worktable .scrap:nth-child(even) { margin-top: 30px; }
+  .scrap .enlarge img { max-height: 290px; }
+}
+@media (max-width: 620px) {
+  .sketchbook-head { align-items: start; flex-wrap: wrap; gap: 12px; }
+  .sketchbook .worktable { grid-template-columns: minmax(0, 1fr); gap: 31px; padding: 30px clamp(16px, 6vw, 34px) 38px; }
+  .worktable .scrap:nth-child(n) { grid-column: auto; align-self: auto; margin: 0; transform: rotate(-1.6deg); }
+  .worktable .scrap:nth-child(even) { transform: rotate(1.6deg); }
+  .scrap .enlarge img { max-height: 310px; }
+  .scrap-project { padding-block: 3px; }
+}
+@media print {
+  .shuffle { display: none; }
+  .sketchbook .worktable { background: none; }
+  .worktable .scrap { transform: none; break-inside: avoid; }
+}

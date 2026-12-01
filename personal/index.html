@@ -3,9 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="refresh" content="0; url=../work/sketchbook/">
-<link rel="canonical" href="https://dhwanimundra.github.io/work/sketchbook/">
-<title>Sketchbook and packaging | Dhwani Mundra</title>
+<meta http-equiv="refresh" content="0; url=../sketchbook/">
+<link rel="canonical" href="https://dhwanimundra.github.io/sketchbook/">
+<title>Sketchbook | Dhwani Mundra</title>
 </head>
-<body><main><a href="../work/sketchbook/">Go to Sketchbook and packaging</a></main></body>
+<body><main><a href="../sketchbook/">Open the Sketchbook</a></main>
+<script>
+if (location.protocol === "file:") {
+  const destination = new URL(document.querySelector("main a").href);
+  if (destination.pathname.endsWith("/")) {
+    destination.pathname += "index.html";
+    location.replace(destination.href);
+  }
+}
+</script>
+</body>
 </html>

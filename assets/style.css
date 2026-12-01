@@ -82,12 +82,13 @@ h1,h2,h3,h4{font-family:var(--sans);font-weight:600;font-stretch:80%;line-height
 .chapter-index{display:flex;flex-wrap:wrap;gap:6px 22px;font-family:var(--sans);font-size:1rem}
 .chapter-index a{text-decoration:none;border-bottom:1px solid var(--line)}
 .chapter-index a:hover{border-bottom-color:var(--indigo)}
-.chapter{display:grid;grid-template-columns:minmax(0,.38fr) minmax(0,1fr);gap:var(--gap) clamp(28px,5vw,80px);padding:clamp(26px,3.4vw,48px) 0 clamp(34px,4.6vw,70px);border-top:1px solid var(--rule);margin-top:clamp(22px,3vw,40px)}
-.chapter-opening{position:sticky;top:20px;align-self:start}
-.chapter-mark{color:var(--indigo);font-weight:600;margin-bottom:10px}
+.chapter{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--gap);padding:clamp(26px,3vw,44px) 0 clamp(34px,4vw,60px);border-top:1px solid var(--rule)}
+.work-heading + .chapter{margin-top:clamp(22px,3vw,40px)}
+.chapter-opening{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:baseline;gap:8px 14px}
+.chapter-mark{color:var(--indigo);font-weight:600}
 .chapter h3{font-size:clamp(1.9rem,2.9vw,2.9rem);font-stretch:80%}
-.chapter-intro{margin-top:14px;font-size:1.0625rem;color:var(--muted);max-width:36ch}
-.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(34px,4vw,60px) clamp(22px,3vw,44px);align-items:start}
+.chapter-intro{grid-column:2;font-size:1.0625rem;color:var(--muted);max-width:56ch}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(34px,4vw,60px) var(--gap);align-items:start}
 .entry{display:block;text-decoration:none;min-width:0}
 .entry:hover{color:inherit}
 .thumb{aspect-ratio:3 / 2;background:var(--wash);overflow:hidden;display:flex;align-items:center;justify-content:center}
@@ -102,15 +103,24 @@ h1,h2,h3,h4{font-family:var(--sans);font-weight:600;font-stretch:80%;line-height
 .entry:hover h4{background-size:100% .28em}
 .entry-line{margin-top:8px;max-width:46ch;font-size:1.0625rem;line-height:1.5}
 .entry-kind{margin-top:9px;color:var(--muted);letter-spacing:.04em;text-transform:none;font-size:.9375rem}
-/* Earlier work: one row of links that closes a chapter. It sits on the chapter's own two columns,
-   the label under the chapter title and the links under the cards. */
-.earlier{grid-column:1 / -1;display:grid;grid-template-columns:subgrid;row-gap:10px;border-top:1px solid var(--line);padding-top:16px}
-.earlier h4{color:var(--muted);padding-top:.45em}
-.earlier ul{display:flex;flex-wrap:wrap;gap:4px 22px;font-family:var(--sans);font-size:1.0625rem;font-weight:500}
+/* Earlier projects remain compact links beneath the cards. */
+.earlier{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px var(--gap);border-top:1px solid var(--line);padding-top:16px}
+.earlier h4{color:var(--muted)}
+.earlier ul{flex:1 1 36rem;display:flex;flex-wrap:wrap;gap:4px 22px;font-family:var(--sans);font-size:1.0625rem;font-weight:500}
 .earlier a{display:inline-flex;align-items:baseline;gap:6px;padding:4px 0;text-decoration:none}
 .earlier-title{border-bottom:1px solid var(--line)}
 .earlier a:hover .earlier-title{border-bottom-color:var(--indigo)}
 .earlier-year{color:var(--muted)}
+
+@media(min-width:621px){
+  .entry:only-child{grid-column:1 / -1;display:grid;grid-template-columns:subgrid;grid-template-rows:1fr auto auto 1fr;align-items:start}
+  .entry:only-child .thumb{grid-row:1 / 5;align-self:center}
+  .entry:only-child > :not(.thumb){grid-column:2 / -1;justify-self:start}
+  .entry:only-child .entry-meta{align-self:end;margin-top:0}
+}
+@media(max-width:1099px){
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 
 /* Footer */
 footer{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 40px;border-top:3px solid var(--rule);margin-top:clamp(40px,6vw,90px);padding:22px 0 36px;font-family:var(--sans);font-size:1rem}
@@ -267,9 +277,6 @@ footer{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 40px;borde
 @media(max-width:900px){
   .hero{grid-template-columns:1fr;align-items:start}
   .notes ol{grid-template-columns:1fr}
-  .chapter{grid-template-columns:1fr}
-  .chapter-opening{position:static}
-  .chapter-intro{max-width:56ch}
   .project-head,.journal-section,.journal-section.essay-only,.project-outcome{grid-template-columns:1fr}
   .essay-only .journal-copy{display:block}
   .essay-only .journal-copy p{margin-top:13px}
