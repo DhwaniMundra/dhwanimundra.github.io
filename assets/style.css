@@ -45,24 +45,26 @@ h1,h2,h3,h4{font-family:var(--sans);font-weight:600;font-stretch:80%;line-height
 .masthead nav a[aria-current]{border-bottom-color:var(--ink)}
 
 /* Homepage opening */
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(24px,5vw,80px);align-items:start;padding:clamp(30px,5vw,76px) 0 clamp(30px,4.4vw,64px)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);grid-template-areas:"intro photo" "about photo";gap:clamp(24px,2.5vw,36px) clamp(24px,5vw,80px);align-items:start;padding:clamp(30px,5vw,76px) 0 clamp(30px,4.4vw,64px)}
+.hero-copy{grid-area:intro}
 .profession{color:var(--muted)}
 .hero h1{font-size:clamp(2.5rem,4.4vw,4rem);font-weight:600;font-stretch:78%;line-height:1.02;margin-top:14px;max-width:20ch}
 .intro{margin-top:20px;max-width:45ch;font-size:clamp(1.125rem,1.4vw,1.25rem);line-height:1.5}
-.about-lead{margin-top:16px;max-width:52ch;font-family:var(--sans);line-height:1.48}
+.about-home{grid-area:about;max-width:62ch}
+.about-home h2{display:flex;align-items:center;gap:.35em;font-size:1.75rem}
+.about-lead{margin-top:12px;font-family:var(--sans);line-height:1.48}
 .bio{margin-top:10px;max-width:52ch}
 .bio summary{width:fit-content;padding:8px 0;cursor:pointer;color:var(--indigo);font:500 1rem/1.4 var(--sans)}
 .bio summary:hover{text-decoration:underline}
 .bio p{margin-top:10px;line-height:1.5}
-.bio #about{scroll-margin-top:4rem}
 .bio .name-note{color:var(--muted);font-style:italic}
-.hero-image{align-self:start}
+.hero-image{grid-area:photo}
 .hero-frame img{width:100%;height:auto}
 .photo-caption,.plate figcaption,.project-hero figcaption{font-family:var(--sans);font-size:.9375rem;line-height:1.4;color:var(--muted);padding:10px 0 0;max-width:68ch}
 .place{display:block;color:var(--ink);margin-bottom:2px}
 
-/* What people said about the work. It follows the last chapter, so a heavy rule closes the Work section above it. */
-.notes{border-top:3px solid var(--rule);margin-top:clamp(22px,3vw,40px);padding:16px 0 clamp(30px,4vw,56px)}
+/* Homepage quotations, between the biography and Work */
+.notes{border-top:1px solid var(--rule);padding:16px 0 clamp(30px,4vw,56px)}
 .notes h2{font-size:.8125rem;font-weight:500;font-stretch:100%;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-bottom:22px}
 .notes ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap) clamp(24px,4vw,64px)}
 .notes li{display:flex;flex-direction:column;align-items:flex-start;border-left:3px solid var(--marigold);padding-left:18px}
@@ -82,13 +84,12 @@ h1,h2,h3,h4{font-family:var(--sans);font-weight:600;font-stretch:80%;line-height
 .chapter-index{display:flex;flex-wrap:wrap;gap:6px 22px;font-family:var(--sans);font-size:1rem}
 .chapter-index a{text-decoration:none;border-bottom:1px solid var(--line)}
 .chapter-index a:hover{border-bottom-color:var(--indigo)}
-.chapter{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--gap);padding:clamp(26px,3vw,44px) 0 clamp(34px,4vw,60px);border-top:1px solid var(--rule)}
-.work-heading + .chapter{margin-top:clamp(22px,3vw,40px)}
-.chapter-opening{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:baseline;gap:8px 14px}
-.chapter-mark{color:var(--indigo);font-weight:600}
+.chapter{display:grid;grid-template-columns:minmax(0,.38fr) minmax(0,1fr);gap:var(--gap) clamp(28px,5vw,80px);padding:clamp(26px,3.4vw,48px) 0 clamp(34px,4.6vw,70px);border-top:1px solid var(--rule);margin-top:clamp(22px,3vw,40px)}
+.chapter-opening{position:sticky;top:20px;align-self:start}
+.chapter-mark{color:var(--indigo);font-weight:600;margin-bottom:10px}
 .chapter h3{font-size:clamp(1.9rem,2.9vw,2.9rem);font-stretch:80%}
-.chapter-intro{grid-column:2;font-size:1.0625rem;color:var(--muted);max-width:56ch}
-.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(34px,4vw,60px) var(--gap);align-items:start}
+.chapter-intro{margin-top:14px;font-size:1.0625rem;color:var(--muted);max-width:36ch}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(34px,4vw,60px) clamp(22px,3vw,44px);align-items:start}
 .entry{display:block;text-decoration:none;min-width:0}
 .entry:hover{color:inherit}
 .thumb{aspect-ratio:3 / 2;background:var(--wash);overflow:hidden;display:flex;align-items:center;justify-content:center}
@@ -102,24 +103,15 @@ h1,h2,h3,h4{font-family:var(--sans);font-weight:600;font-stretch:80%;line-height
 .entry:hover h4{background-size:100% .28em}
 .entry-line{margin-top:8px;max-width:46ch;font-size:1.0625rem;line-height:1.5}
 .entry-kind{margin-top:9px;color:var(--muted);letter-spacing:.04em;text-transform:none;font-size:.9375rem}
-/* Earlier projects remain compact links beneath the cards. */
-.earlier{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px var(--gap);border-top:1px solid var(--line);padding-top:16px}
-.earlier h4{color:var(--muted)}
-.earlier ul{flex:1 1 36rem;display:flex;flex-wrap:wrap;gap:4px 22px;font-family:var(--sans);font-size:1.0625rem;font-weight:500}
+/* Earlier work: one row of links that closes a chapter. It sits on the chapter's own two columns,
+   the label under the chapter title and the links under the cards. */
+.earlier{grid-column:1 / -1;display:grid;grid-template-columns:subgrid;row-gap:10px;border-top:1px solid var(--line);padding-top:16px}
+.earlier h4{color:var(--muted);padding-top:.45em}
+.earlier ul{display:flex;flex-wrap:wrap;gap:4px 22px;font-family:var(--sans);font-size:1.0625rem;font-weight:500}
 .earlier a{display:inline-flex;align-items:baseline;gap:6px;padding:4px 0;text-decoration:none}
 .earlier-title{border-bottom:1px solid var(--line)}
 .earlier a:hover .earlier-title{border-bottom-color:var(--indigo)}
 .earlier-year{color:var(--muted)}
-
-@media(min-width:621px){
-  .entry:only-child{grid-column:1 / -1;display:grid;grid-template-columns:subgrid;grid-template-rows:1fr auto auto 1fr;align-items:start}
-  .entry:only-child .thumb{grid-row:1 / 5;align-self:center}
-  .entry:only-child > :not(.thumb){grid-column:2 / -1;justify-self:start}
-  .entry:only-child .entry-meta{align-self:end;margin-top:0}
-}
-@media(max-width:1099px){
-  .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
 
 /* Footer */
 footer{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 40px;border-top:3px solid var(--rule);margin-top:clamp(40px,6vw,90px);padding:22px 0 36px;font-family:var(--sans);font-size:1rem}
@@ -274,8 +266,11 @@ footer{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 40px;borde
 #image-caption{max-width:86ch;font-family:var(--sans);font-size:.9375rem;line-height:1.45;margin:10px 8px 6px}
 
 @media(max-width:900px){
-  .hero{grid-template-columns:1fr;align-items:start}
+  .hero{grid-template-columns:1fr;grid-template-areas:"intro" "photo" "about"}
   .notes ol{grid-template-columns:1fr}
+  .chapter{grid-template-columns:1fr}
+  .chapter-opening{position:static}
+  .chapter-intro{max-width:56ch}
   .project-head,.journal-section,.journal-section.essay-only,.project-outcome{grid-template-columns:1fr}
   .essay-only .journal-copy{display:block}
   .essay-only .journal-copy p{margin-top:13px}
