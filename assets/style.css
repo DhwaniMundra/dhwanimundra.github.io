@@ -100,8 +100,6 @@ h1,h2,h3,h4{font-family:var(--sans);font-weight:600;font-stretch:80%;line-height
 .entry h4{font-size:clamp(1.7rem,2.5vw,2.4rem);margin-top:6px;font-stretch:80%}
 .entry h4{background:linear-gradient(var(--marigold),var(--marigold)) no-repeat 0 92%/0 .28em;display:inline;transition:background-size .25s ease}
 .entry:hover h4{background-size:100% .28em}
-/* A card titled with a line that says what the work was. It is set smaller than a project's name, so three or four lines stay easy to read and sit below the chapter title. */
-.entry h4.described{font-size:clamp(1.3rem,1.75vw,1.625rem);font-stretch:84%;line-height:1.16}
 .entry-line{margin-top:8px;max-width:46ch;font-size:1.0625rem;line-height:1.5}
 .entry-kind{margin-top:9px;color:var(--muted);letter-spacing:.04em;text-transform:none;font-size:.9375rem}
 /* Earlier work: one row of links that closes a chapter. It sits on the chapter's own two columns,
