@@ -65,7 +65,8 @@ h1 + .about-lead{margin-top:clamp(18px,2vw,26px)}
 .hero :is(.profession,.photo-caption,.name-note){color:var(--soft)}
 .hero .bio summary,.hero a:hover{color:var(--marigold)}
 .hero :focus-visible{outline-color:var(--marigold)}
-/* The photograph's file is 605 px wide. It is never drawn wider, so it stays sharp when the columns stack. */
+/* When the columns stack on a tablet, the photograph keeps this width instead of filling the page.
+   Its file is 864 px wide, cut from the original at the original's own pixels. */
 .hero-image{max-width:605px}
 .hero-frame img{width:100%;height:auto}
 .photo-caption,.plate figcaption,.project-hero figcaption{font-family:var(--sans);font-size:.9375rem;line-height:1.4;color:var(--muted);padding:10px 0 0;max-width:68ch}
