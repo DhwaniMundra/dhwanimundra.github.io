@@ -11,86 +11,67 @@
   font: 400 clamp(1.05rem, 1.5vw, 1.25rem)/1.45 var(--sans);
 }
 
-/* Columns of pictures at their own proportions, close together. The cards run down each column in
-   the order of the source file. The page shows no text beside the pictures. */
+/* Equal tiles in three columns, in the order of the source file. Each tile is a picture with its
+   title under it and, where there is one, a small line naming the related project and its year. */
 .sketches {
-  columns: 3;
-  column-gap: 14px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(40px, 5vw, 72px) clamp(22px, 3vw, 48px);
   margin-bottom: clamp(44px, 5vw, 80px);
 }
-.sketch {
-  break-inside: avoid;
-  margin-bottom: 14px;
+
+/* A drawing, a screen or a strip is shown whole on white inside a thin frame, so nothing is cut off. */
+.sketch .enlarge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 4 / 3;
+  padding: 14px;
+  background: var(--white);
+  border: 1px solid var(--line);
 }
-.sketch figure {
-  position: relative;
-  overflow: hidden;
-}
-.sketch .enlarge { background: var(--white); }
 .sketch .enlarge img {
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* A photograph fills its tile. Mark its card "fill" in content/sketchbook.json. */
+.sketch.fill .enlarge {
+  padding: 0;
+  border: 0;
+  background: var(--wash);
+}
+.sketch.fill .enlarge img {
+  object-fit: cover;
   transition: transform .5s ease;
 }
-.sketch .zoom-mark { top: 8px; bottom: auto; }
+.sketch.fill:hover .enlarge img { transform: scale(1.025); }
 
-/* The title and the related project sit in a band over the foot of the picture. The band shows when
-   a reader points at the picture or reaches it, or its project link, with the keyboard. Clicks pass
-   through the band to the picture, except on the project link. */
-.sketch figcaption {
-  position: absolute;
-  inset: auto 0 0;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 3px 14px;
-  padding: 11px 14px 12px;
-  background: #15172bf0;
-  color: var(--paper);
-  opacity: 0;
-  transform: translateY(6px);
-  transition: opacity .18s ease, transform .18s ease;
-  pointer-events: none;
-}
 .sketch h2 {
-  font: 400 clamp(1.05rem, 1.4vw, 1.3rem)/1.2 var(--serif);
+  margin-top: 14px;
+  font: 400 clamp(1.2rem, 1.7vw, 1.5rem)/1.2 var(--serif);
   text-wrap: initial;
 }
-.sketch-project {
-  min-height: 24px;
-  color: var(--paper);
-  font: 500 .95rem/1.5 var(--sans);
-  text-decoration: underline;
-  pointer-events: auto;
+.sketch-source {
+  margin-top: 4px;
+  color: var(--muted);
+  font: 500 .8125rem/1.4 var(--sans);
+  letter-spacing: .07em;
+  text-transform: uppercase;
 }
-.sketch-project:hover { color: var(--marigold); }
-.sketch:hover figcaption,
-.sketch:focus-within figcaption {
-  opacity: 1;
-  transform: none;
+.sketch-source a {
+  display: inline-block;
+  padding-block: 3px;
+  color: var(--indigo);
+  text-decoration: none;
+  border-bottom: 1px solid var(--line);
 }
-.sketch:hover .enlarge img { transform: scale(1.02); }
+.sketch-source a:hover { border-bottom-color: var(--indigo); }
 
-/* A touch screen cannot point. There the title and the project come with the opened picture. */
-@media (hover: none) {
-  .sketch figcaption { display: none; }
-}
 @media (max-width: 950px) {
-  .sketches { columns: 2; }
+  .sketches { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 620px) {
-  .sketches { columns: 1; }
-}
-@media print {
-  .sketch figcaption {
-    position: static;
-    display: flex;
-    padding: 6px 0 0;
-    background: none;
-    color: inherit;
-    opacity: 1;
-    transform: none;
-  }
-  .sketch-project { color: inherit; }
+  .sketches { grid-template-columns: minmax(0, 1fr); }
 }
