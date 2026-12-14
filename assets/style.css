@@ -73,9 +73,9 @@ h1 + .about-lead{margin-top:clamp(18px,2vw,26px)}
 .place{display:block;color:var(--ink);margin-bottom:2px}
 .hero .place{color:var(--paper)}
 
-/* Homepage quotations, between the biography and Work */
-.notes{border-top:1px solid var(--rule);padding:16px 0 clamp(30px,4vw,56px)}
-.notes h2{font-size:.8125rem;font-weight:500;font-stretch:100%;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-bottom:22px}
+/* Homepage quotations, under the Work title and above the first chapter */
+.notes{border-top:1px solid var(--rule);margin-top:clamp(22px,3vw,40px);padding:16px 0 clamp(8px,1.4vw,18px)}
+.notes h3{font-size:.8125rem;font-weight:500;font-stretch:100%;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-bottom:22px}
 .notes ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap) clamp(24px,4vw,64px)}
 .notes li{display:flex;flex-direction:column;align-items:flex-start;border-left:3px solid var(--marigold);padding-left:18px}
 .note-place{color:var(--indigo)}
@@ -88,12 +88,14 @@ h1 + .about-lead{margin-top:clamp(18px,2vw,26px)}
 .notes .placeholder{margin-top:var(--gap);min-height:0}
 .notes a{margin-top:auto;font-family:var(--sans);font-size:1rem;font-weight:500}
 
-/* Work index */
+/* Work index. It follows the opening band, so it keeps some paper above its rule. */
+.hero + .work{margin-top:clamp(26px,3.4vw,48px)}
 .work-heading{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px 28px;border-top:3px solid var(--rule);padding:16px 0 0}
 .work-heading h2{font-size:clamp(2.6rem,6vw,5.5rem);font-stretch:76%;font-weight:650}
 .chapter-index{display:flex;flex-wrap:wrap;gap:6px 22px;font-family:var(--sans);font-size:1rem}
 .chapter-index a{text-decoration:none;border-bottom:1px solid var(--line)}
 .chapter-index a:hover{border-bottom-color:var(--indigo)}
+.chapter-no{margin-right:.55em;color:var(--indigo);font-size:.8125rem;font-weight:600;letter-spacing:.07em}
 .chapter{display:grid;grid-template-columns:minmax(0,.38fr) minmax(0,1fr);gap:var(--gap) clamp(28px,5vw,80px);padding:clamp(26px,3.4vw,48px) 0 clamp(34px,4.6vw,70px);border-top:1px solid var(--rule);margin-top:clamp(22px,3vw,40px)}
 /* The title and its cards sit in one box on the chapter's two columns. The title stays in view only while the cards do. */
 .chapter-body{grid-column:1 / -1;display:grid;grid-template-columns:subgrid;row-gap:var(--gap)}
