@@ -276,6 +276,7 @@ footer{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 40px;borde
 #large-image{width:auto;height:auto;max-height:68dvh;max-width:100%;margin:0 auto;object-fit:contain}
 #image-stage[data-actual] #large-image{max-height:none;max-width:none}
 #image-caption{max-width:86ch;font-family:var(--sans);font-size:.9375rem;line-height:1.45;margin:10px 8px 6px}
+#image-caption a{margin-left:.35em;color:var(--indigo);font-weight:500;white-space:nowrap}
 
 @media(max-width:900px){
   .hero{grid-template-columns:1fr}

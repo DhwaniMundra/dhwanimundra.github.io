@@ -102,6 +102,17 @@ if (typeof dialog.showModal === "function") {
       photo.src = link.href;
       photo.alt = link.querySelector("img").alt;
       caption.textContent = link.dataset.caption || photo.alt;
+      // A picture can name a related page, such as the project a sketch belongs to.
+      if (link.dataset.more) {
+        const more = document.createElement("a");
+        const arrow = document.createElement("span");
+        more.href = link.dataset.more;
+        more.textContent = link.dataset.moreLabel + " ";
+        arrow.setAttribute("aria-hidden", "true");
+        arrow.textContent = "→";
+        more.append(arrow);
+        caption.append(" ", more);
+      }
       dialog.showModal();
       updateScaleControl();
       close.focus();
