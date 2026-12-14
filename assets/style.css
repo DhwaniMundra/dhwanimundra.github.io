@@ -44,22 +44,33 @@ h1,h2,h3,h4{font-family:var(--sans);font-weight:600;font-stretch:80%;line-height
 .masthead nav a:hover{border-bottom-color:var(--marigold);color:inherit}
 .masthead nav a[aria-current]{border-bottom-color:var(--ink)}
 
-/* Homepage opening */
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(24px,2.5vw,36px) clamp(24px,5vw,80px);align-items:start;padding:clamp(30px,5vw,76px) 0 clamp(30px,4.4vw,64px)}
+/* Homepage opening: a band in the site's ink, edge to edge. The headline is the first sentence of the biography.
+   --soft is the quiet text color on the band (10.6:1 on ink). */
+.hero{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,2.5vw,36px) clamp(24px,5vw,80px);align-items:start;padding:clamp(34px,4.6vw,68px) 0 clamp(36px,4.6vw,66px);background:var(--ink);color:var(--paper);box-shadow:0 0 0 100vmax var(--ink);clip-path:inset(0 -100vmax);--soft:#c7c8d6}
 .profession{color:var(--muted)}
-.hero h1{display:flex;align-items:center;gap:.3em;font-size:clamp(2rem,3vw,3rem);margin-top:12px}
-.hero h1 img{width:.8em;height:.8em}
+.hero h1{margin-top:14px;font-size:1rem}
+.greet{display:flex;align-items:center;gap:.3em;font-size:clamp(1.375rem,2vw,1.75rem)}
+.greet img{width:.85em;height:.85em}
+.statement{display:block;margin-top:.3em;max-width:16.5em;font-size:clamp(2.1rem,3.7vw,3.4rem);line-height:1.06}
+.statement em{font-style:normal;color:var(--marigold)}
 .intro{margin-top:20px;max-width:45ch;font-size:clamp(1.125rem,1.4vw,1.25rem);line-height:1.5}
-.about-home{max-width:62ch}
-.about-lead{margin-top:12px;font-family:var(--sans);line-height:1.48}
+.about-home{min-width:0}
+.about-lead{max-width:62ch;margin-top:12px;font-family:var(--sans);font-size:clamp(1.0625rem,1.35vw,1.125rem);line-height:1.5;text-wrap:pretty}
+h1 + .about-lead{margin-top:clamp(18px,2vw,26px)}
 .bio{margin-top:10px;max-width:52ch}
 .bio summary{width:fit-content;padding:8px 0;cursor:pointer;color:var(--indigo);font:500 1rem/1.4 var(--sans)}
 .bio summary:hover{text-decoration:underline}
 .bio p{margin-top:10px;line-height:1.5}
 .bio .name-note{color:var(--muted);font-style:italic}
+.hero :is(.profession,.photo-caption,.name-note){color:var(--soft)}
+.hero .bio summary,.hero a:hover{color:var(--marigold)}
+.hero :focus-visible{outline-color:var(--marigold)}
+/* The photograph's file is 605 px wide. It is never drawn wider, so it stays sharp when the columns stack. */
+.hero-image{max-width:605px}
 .hero-frame img{width:100%;height:auto}
 .photo-caption,.plate figcaption,.project-hero figcaption{font-family:var(--sans);font-size:.9375rem;line-height:1.4;color:var(--muted);padding:10px 0 0;max-width:68ch}
 .place{display:block;color:var(--ink);margin-bottom:2px}
+.hero .place{color:var(--paper)}
 
 /* Homepage quotations, between the biography and Work */
 .notes{border-top:1px solid var(--rule);padding:16px 0 clamp(30px,4vw,56px)}
@@ -312,4 +323,9 @@ footer{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 40px;borde
   .case-navigation{align-items:flex-end}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
-@media print{.masthead nav,.zoom-mark,.placeholder{display:none}}
+@media print{
+  .masthead nav,.zoom-mark,.placeholder{display:none}
+  /* Printers leave out backgrounds, so the band's light text turns dark. */
+  .hero{background:none;box-shadow:none;clip-path:none;color:var(--ink);--soft:var(--muted)}
+  .hero .place,.statement em{color:inherit}
+}
