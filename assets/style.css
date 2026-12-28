@@ -31,7 +31,7 @@ h1,h2,h3,h4{font-family:var(--sans);font-weight:600;font-stretch:80%;line-height
 .shell{width:min(100% - clamp(32px,8vw,128px),1280px);margin:auto}
 
 /* Small labels: places, years, figure numbers */
-.profession,.entry-meta,.entry-kind,.note-place,.place,.chapter-mark,.earlier h4,.earlier-year,.facts dt,.project-role dt,.crumb,.file-kind,.next-project span:first-child,.placeholder strong{
+.profession,.entry-meta,.entry-kind,.note-place,.place,.chapter-mark,.earlier h4,.earlier-year,.facts dt,.crumb,.file-kind,.next-project span:first-child,.placeholder strong{
   font-family:var(--sans);font-size:.875rem;font-weight:500;font-stretch:100%;letter-spacing:.07em;text-transform:uppercase;line-height:1.35
 }
 
@@ -174,15 +174,28 @@ footer{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 40px;borde
 /* Case study */
 .crumb{display:flex;flex-wrap:wrap;gap:9px;align-items:center;color:var(--muted);margin:20px 0 0}
 .crumb a{text-decoration:none}
-.project-head{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:var(--gap) clamp(28px,5vw,80px);align-items:end;padding:clamp(22px,3.4vw,50px) 0 clamp(24px,3vw,44px)}
+/* The top of a case page: the title and one list of facts side by side, then the opening picture.
+   On a narrow screen the picture comes straight after the summary and the facts follow it. */
+.project-head{display:grid;grid-template-columns:minmax(0,1.38fr) minmax(0,1fr);column-gap:clamp(28px,5vw,80px);align-items:end;position:relative;isolation:isolate}
+.project-title{grid-area:1 / 1;padding:clamp(22px,3.4vw,50px) 0 clamp(24px,3vw,44px)}
+.project-facts{grid-area:1 / 2;padding-bottom:clamp(24px,3vw,44px)}
+.project-head>.project-hero{grid-area:2 / 1 / 3 / -1;min-width:0}
 .project h1{font-size:clamp(2.8rem,7.4vw,7rem);font-stretch:76%;font-weight:650;line-height:.94;margin:14px 0 22px}
 .project-summary{font-size:clamp(1.1875rem,1.75vw,1.5rem);line-height:1.42;max-width:38ch}
-.project-facts{border-top:1px solid var(--rule);padding-top:14px}
-.facts{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;font-family:var(--sans);font-size:1rem}
+.facts{display:grid;grid-template-columns:max-content minmax(0,1fr);font-family:var(--sans);font-size:1rem;line-height:1.45}
 .facts>div{display:contents}
-.facts dt,.project-role dt{color:var(--muted);padding-top:.2em}
-.project-role{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
-.project-role dd{font-size:1rem;line-height:1.5;margin-top:4px;max-width:52ch}
+.facts dt,.facts dd{border-top:1px solid var(--line);padding:11px 0}
+.facts dt{color:var(--muted);padding-top:calc(11px + .22em);padding-right:22px}
+.facts>div:first-child :is(dt,dd){border-top-color:var(--rule)}
+.fact-link{display:block;margin-top:4px}
+/* A line or two under a gallery's heading */
+.board-note{max-width:68ch;margin:-4px 0 clamp(16px,2vw,24px);font-size:1.0625rem;line-height:1.55}
+/* The mark of something a section's work is built with, under its text */
+.built-with{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:18px;font-family:var(--sans);font-size:1rem;line-height:1.3}
+.built-with li{display:flex;align-items:center;gap:12px}
+.built-with img{width:auto;height:44px}
+.built-with strong{display:block;font-weight:550;color:var(--ink)}
+.built-with span{color:var(--muted)}
 .artifact-link{margin-top:14px;font-family:var(--sans);font-weight:500}
 .project-hero{margin-bottom:clamp(30px,4.6vw,70px)}
 .project-hero .enlarge{width:100%;background:var(--wash)}
@@ -230,6 +243,11 @@ footer{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 40px;borde
 .plate img{width:100%;max-height:460px;object-fit:contain}
 .plates:has(.plate:nth-child(2)) .plate img{height:clamp(150px,16vw,240px)}
 .plates:has(.plate:nth-child(2)) .plate:last-child:nth-child(odd) img{height:auto}
+/* A row of phone screens: the text above, the screens across the full width at a readable height */
+.journal-section.phones{grid-template-columns:1fr}
+.journal .journal-section .plates.phones{grid-template-columns:repeat(4,minmax(0,1fr))}
+.journal .journal-section .plates.phones .plate{grid-column:auto}
+.journal .journal-section .plates.phones .plate img{height:auto;max-height:none}
 .zoom-mark{position:absolute;bottom:8px;right:8px;display:grid;place-items:center;width:26px;height:26px;background:var(--paper);border:1px solid var(--ink);font:500 17px/1 var(--sans);opacity:0;transition:opacity .15s}
 .enlarge:hover .zoom-mark,.enlarge:focus-visible .zoom-mark{opacity:1}
 
@@ -287,9 +305,6 @@ footer{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 40px;borde
 .boards .plate:last-child:nth-child(odd):not(:only-child){grid-column:auto}
 .boards .plate img,.boards .plates:has(.plate:nth-child(2)) .plate img,.boards .plates:has(.plate:nth-child(2)) .plate:last-child:nth-child(odd) img{height:auto;max-height:none}
 
-.project-outcome{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:baseline;gap:var(--gap) clamp(28px,5vw,80px);border-top:3px solid var(--rule);padding:22px 0 clamp(30px,4vw,56px)}
-.project-outcome h2{font-size:clamp(1.9rem,3.1vw,3rem);font-stretch:80%}
-.project-outcome p{max-width:58ch;font-size:clamp(1.125rem,1.45vw,1.3125rem);line-height:1.5}
 .project-links{display:flex;gap:10px 26px;flex-wrap:wrap;margin:0 0 26px;font-family:var(--sans);font-weight:500}
 .case-navigation{padding:18px 0 0;display:flex;align-items:baseline;justify-content:space-between;gap:18px;border-top:1px solid var(--rule);font-family:var(--sans)}
 .back-to-projects{text-decoration:none}
@@ -299,14 +314,23 @@ footer{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 40px;borde
 .next-project strong{font-size:clamp(1.5rem,2.4vw,2.2rem);font-weight:600;font-stretch:80%;line-height:1.1}
 
 /* A project page in the colors of its own source: a full-width band behind the title */
-.themed .project-head{background:var(--tint);box-shadow:0 0 0 100vmax var(--tint);clip-path:inset(0 -100vmax);margin-top:18px;padding-top:clamp(26px,4vw,56px);padding-bottom:clamp(26px,4vw,56px);margin-bottom:clamp(24px,3vw,44px)}
+.themed .project-head{margin-top:18px}
+.themed .project-head::before{content:"";grid-area:1 / 1 / 2 / -1;align-self:stretch;z-index:-1;background:var(--tint);box-shadow:0 0 0 100vmax var(--tint);clip-path:inset(0 -100vmax)}
+.themed .project-title{padding-top:clamp(26px,4vw,56px);padding-bottom:clamp(26px,4vw,56px)}
+.themed .project-facts{padding-bottom:clamp(26px,4vw,56px)}
+.themed .project-head>.project-hero{margin-top:clamp(24px,3vw,44px)}
 .themed .journal-section h2,.themed .decision-figure h2,.themed .process h2{background:linear-gradient(var(--marigold),var(--marigold)) no-repeat 0 100%/2.2em .16em;padding-bottom:.28em}
-.dark-head .project-head{color:var(--head-ink)}
-.dark-head .project-head :is(.profession,.facts dt,.project-role dt){color:inherit;opacity:.78}
-.dark-head .project-facts{border-top-color:currentColor}
-.dark-head .project-role{border-top-color:color-mix(in srgb,currentColor 40%,transparent)}
-.dark-head .project-head a:hover{color:var(--marigold)}
+.dark-head .project-title{color:var(--head-ink)}
+.dark-head .project-title .profession{color:inherit;opacity:.78}
 .dark-head .project-head h1{color:var(--marigold)}
+/* On a wide screen the facts sit on the dark band too. On a narrow one they follow the picture on the page's own color. */
+@media(min-width:901px){
+  .dark-head .project-facts{color:var(--head-ink)}
+  .dark-head .facts dt{color:inherit;opacity:.78}
+  .dark-head .facts :is(dt,dd){border-top-color:color-mix(in srgb,currentColor 34%,transparent)}
+  .dark-head .facts>div:first-child :is(dt,dd){border-top-color:currentColor}
+  .dark-head .project-facts a:hover{color:var(--marigold)}
+}
 .boards + .boards{margin-top:0}
 /* Boards of different shapes can sit in equal boxes so their rows line up. */
 .boards.even .plates{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -370,7 +394,12 @@ footer{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 40px;borde
   .chapter{grid-template-columns:1fr}
   .chapter-opening{position:static}
   .chapter-intro{max-width:56ch}
-  .project-head,.journal-section,.journal-section.essay-only,.project-outcome{grid-template-columns:1fr}
+  .project-head,.journal-section,.journal-section.essay-only{grid-template-columns:1fr}
+  /* One column: the title, then the picture, then the facts. The band stays behind the title. */
+  .project-title,.themed .project-title{grid-area:1 / 1;padding-bottom:clamp(20px,3vw,30px)}
+  .project-head>.project-hero,.themed .project-head>.project-hero{grid-area:2 / 1;margin-bottom:22px}
+  .project-facts,.themed .project-facts{grid-area:3 / 1;padding-bottom:0;margin-bottom:clamp(30px,5vw,46px)}
+  .themed .project-head>.project-hero{margin-top:22px}
   .essay-only .journal-copy{display:block}
   .essay-only .journal-copy p{margin-top:13px}
   .decision-steps{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -385,8 +414,20 @@ footer{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 40px;borde
   .masthead{padding:16px 0 10px;flex-direction:column;gap:6px}
   .identity{font-size:1.125rem;gap:9px}
   .masthead nav{gap:18px;font-size:1rem}
+  /* Case pages on a phone: smaller headings and reading text, so the opening fits in about one screen. */
+  .project h1{font-size:2.5rem;margin:10px 0 14px}
+  .project-summary{font-size:1.0625rem;line-height:1.45}
+  .facts,.built-with{font-size:.9375rem}
+  .facts dt{padding-right:16px}
+  .journal-section h2,.process h2,.decision-figure h2{font-size:1.5rem;margin-bottom:12px}
+  .journal-copy p,.decision-figure li p,.process-caption p,.has-choices .process-caption p{font-size:1rem;line-height:1.55}
+  .process-caption h3,.decision-figure h3,.has-choices .process-caption h3{font-size:1.25rem}
+  .photo-caption,.plate figcaption,.project-hero figcaption{font-size:.875rem}
+  .stats dd{font-size:2.2rem}
+  .next-project strong{font-size:1.375rem}
   .cards{grid-template-columns:1fr}
   /* On a phone every logo shows whole: four in the first row and three centered under them. The photographs sit on one row that scrolls sideways. */
+  .journal .journal-section .plates.phones{grid-template-columns:repeat(2,minmax(0,1fr))}
   .collabs h2{text-align:center}
   .collabs ul{display:flex;flex-wrap:wrap;justify-content:center;gap:18px 10px}
   .collabs li{flex:0 0 calc((100% - 30px) / 4)}
