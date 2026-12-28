@@ -32,7 +32,7 @@ h1,h2,h3,h4{font-family:var(--sans);font-weight:600;font-stretch:80%;line-height
 
 /* Small labels: places, years, figure numbers */
 .profession,.entry-meta,.entry-kind,.note-place,.place,.chapter-mark,.earlier h4,.earlier-year,.facts dt,.project-role dt,.crumb,.file-kind,.next-project span:first-child,.placeholder strong{
-  font-family:var(--sans);font-size:.8125rem;font-weight:500;font-stretch:100%;letter-spacing:.07em;text-transform:uppercase;line-height:1.35
+  font-family:var(--sans);font-size:.875rem;font-weight:500;font-stretch:100%;letter-spacing:.07em;text-transform:uppercase;line-height:1.35
 }
 
 /* Masthead */
@@ -73,9 +73,9 @@ h1 + .about-lead{margin-top:clamp(18px,2vw,26px)}
 .place{display:block;color:var(--ink);margin-bottom:2px}
 .hero .place{color:var(--paper)}
 
-/* Homepage quotations, under the Work title and above the first chapter */
+/* Homepage quotations, between the collaborations row and the Work title */
 .notes{border-top:1px solid var(--rule);margin-top:clamp(22px,3vw,40px);padding:16px 0 clamp(8px,1.4vw,18px)}
-.notes h3{font-size:.8125rem;font-weight:500;font-stretch:100%;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-bottom:22px}
+.notes h2{font-size:.875rem;font-weight:500;font-stretch:100%;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-bottom:22px}
 .notes ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap) clamp(24px,4vw,64px)}
 .notes li{display:flex;flex-direction:column;align-items:flex-start;border-left:3px solid var(--marigold);padding-left:18px}
 .note-place{color:var(--indigo)}
@@ -88,14 +88,32 @@ h1 + .about-lead{margin-top:clamp(18px,2vw,26px)}
 .notes .placeholder{margin-top:var(--gap);min-height:0}
 .notes a{margin-top:auto;font-family:var(--sans);font-size:1rem;font-weight:500}
 
-/* Work index. It follows the opening band, so it keeps some paper above its rule. */
-.hero + .work{margin-top:clamp(26px,3.4vw,48px)}
+/* Collaborations: one slim row of logos under the opening band, best known first. Seven equal cells, each logo
+   centered in the same box with a few words centered under it, so the row is even from edge to edge. */
+.collabs{padding:clamp(16px,1.8vw,22px) 0 clamp(14px,1.6vw,20px);border-bottom:1px solid var(--line)}
+.collabs h2{margin-bottom:14px;font-size:.875rem;font-weight:500;font-stretch:100%;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.collabs ul{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));align-items:start;gap:16px clamp(10px,1.6vw,24px)}
+.collabs li>*{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;text-decoration:none}
+.collab-logo{display:flex;align-items:center;justify-content:center;width:100%;height:46px}
+.collab-logo img{width:auto;max-width:min(100%,128px);max-height:46px}
+.collab-note{font-family:var(--sans);font-size:.875rem;line-height:1.25;color:var(--muted)}
+.collabs a:hover .collab-note{color:var(--indigo)}
+
+/* Work index. It follows the opening band or the collaborations strip, so it keeps some paper above its rule. */
+.hero + .work,.collabs + .work,.notes + .work{margin-top:clamp(26px,3.4vw,48px)}
+/* The collaborations row already ends on a line, so the quotations under it need none of their own. */
+.collabs + .notes{border-top:0;margin-top:0}
+.notes + .work .chapter:first-of-type{margin-top:clamp(14px,2vw,26px)}
+/* One switch stops or starts every silent loop on a page. It appears only when the page can run it. */
+.motion-switch{flex:none;padding:7px 2px;color:var(--indigo);background:none;border:0;border-bottom:1px solid var(--line);font:500 .9375rem/1.3 var(--sans);cursor:pointer}
+.motion-switch:hover{border-bottom-color:var(--indigo)}
+.chapter-opening .motion-switch{margin-top:14px}
 .work-heading{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px 28px;border-top:3px solid var(--rule);padding:16px 0 0}
 .work-heading h2{font-size:clamp(2.6rem,6vw,5.5rem);font-stretch:76%;font-weight:650}
 .chapter-index{display:flex;flex-wrap:wrap;gap:6px 22px;font-family:var(--sans);font-size:1rem}
 .chapter-index a{text-decoration:none;border-bottom:1px solid var(--line)}
 .chapter-index a:hover{border-bottom-color:var(--indigo)}
-.chapter-no{margin-right:.55em;color:var(--indigo);font-size:.8125rem;font-weight:600;letter-spacing:.07em}
+.chapter-no{margin-right:.55em;color:var(--indigo);font-size:.875rem;font-weight:600;letter-spacing:.07em}
 .chapter{display:grid;grid-template-columns:minmax(0,.38fr) minmax(0,1fr);gap:var(--gap) clamp(28px,5vw,80px);padding:clamp(26px,3.4vw,48px) 0 clamp(34px,4.6vw,70px);border-top:1px solid var(--rule);margin-top:clamp(22px,3vw,40px)}
 /* The title and its cards sit in one box on the chapter's two columns. The title stays in view only while the cards do. */
 .chapter-body{grid-column:1 / -1;display:grid;grid-template-columns:subgrid;row-gap:var(--gap)}
@@ -111,6 +129,9 @@ h1 + .about-lead{margin-top:clamp(18px,2vw,26px)}
 .thumb.photo img{object-fit:cover}
 .thumb.diagram{padding:14px;border:1px solid var(--line);background:var(--white)}
 .entry:hover .thumb.photo img{transform:scale(1.025)}
+/* A card can show a short silent loop in place of its picture. */
+.thumb.film video{display:block;width:100%;height:100%;object-fit:cover}
+.thumb.film.fit video{object-fit:contain}
 .entry-meta{display:flex;flex-wrap:wrap;gap:2px 14px;margin-top:13px;color:var(--muted)}
 .entry-no{color:var(--indigo);font-weight:600}
 .entry h4{font-size:clamp(1.7rem,2.5vw,2.4rem);margin-top:6px;font-stretch:80%}
@@ -133,6 +154,14 @@ h1 + .about-lead{margin-top:clamp(18px,2vw,26px)}
 .earlier-title{border-bottom:1px solid var(--line)}
 .earlier a:hover .earlier-title{border-bottom-color:var(--indigo)}
 .earlier-year{color:var(--muted);margin-left:3px;white-space:nowrap}
+
+/* Off the clock: three photographs at the foot of the homepage, laid out like a chapter */
+.off-clock{display:grid;grid-template-columns:minmax(0,.38fr) minmax(0,1fr);gap:var(--gap) clamp(28px,5vw,80px);border-top:1px solid var(--rule);margin-top:clamp(22px,3vw,40px);padding:clamp(26px,3.4vw,48px) 0 0}
+.off-clock h2{font-size:clamp(1.9rem,2.9vw,2.9rem);font-stretch:80%}
+.off-clock-head p{margin-top:14px;max-width:34ch;font-size:1.0625rem;line-height:1.5;color:var(--muted)}
+.off-clock ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.7vw,26px)}
+.off-clock img{width:100%;aspect-ratio:4 / 5;object-fit:cover}
+.off-clock figcaption{padding-top:8px;font-family:var(--sans);font-size:.9375rem;line-height:1.35;color:var(--muted)}
 
 /* Footer */
 footer{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 40px;border-top:3px solid var(--rule);margin-top:clamp(40px,6vw,90px);padding:22px 0 36px;font-family:var(--sans);font-size:1rem}
@@ -162,6 +191,26 @@ footer{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 40px;borde
 .project-hero.photo img{object-fit:cover}
 .project-film{max-width:960px;margin-inline:auto}
 .project-film video{display:block;width:100%;height:auto;background:var(--wash)}
+/* A silent loop as the opening picture, with the switch beside its caption */
+.project-loop{max-width:none}
+.project-loop video{border:1px solid var(--line);background:var(--white)}
+.project-loop figcaption{display:flex;align-items:baseline;justify-content:space-between;gap:10px 24px;max-width:none}
+.project-loop figcaption>span{max-width:68ch}
+/* An opening made of several pictures: one large and four equal, the shape of a Sketchbook theme */
+.hero-grid ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(190px,20vw,292px);gap:clamp(14px,1.7vw,26px)}
+.hero-grid li{min-width:0;min-height:0}
+.hero-grid li.lead{grid-area:1 / 1 / span 2 / span 2}
+.hero-grid figure{display:grid;grid-template-rows:minmax(0,1fr) auto;height:100%}
+.hero-grid .enlarge,.hero-film{display:block;min-height:0;overflow:hidden;background:var(--white);border:1px solid var(--line)}
+.hero-grid .enlarge img,.hero-film video{display:block;width:100%;height:100%;max-height:none;object-fit:cover}
+.hero-grid .contain .enlarge img{object-fit:contain}
+.hero-grid figcaption{max-width:none;padding:8px 0 0}
+.hero-switch{margin-top:10px;text-align:right}
+/* The numbers a project is known by, under its opening picture */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:var(--gap) clamp(24px,4vw,64px);margin-bottom:clamp(26px,3.4vw,48px)}
+.stats>div{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:8px;border-top:3px solid var(--marigold);padding-top:12px}
+.stats dd{font-family:var(--sans);font-size:clamp(2.4rem,4.4vw,3.9rem);font-weight:650;font-stretch:78%;line-height:1}
+.stats dt{max-width:24ch;font-family:var(--sans);font-size:1rem;line-height:1.35;color:var(--muted)}
 .project-film details{margin-top:.4rem}
 .project-film summary{cursor:pointer;text-decoration:underline;text-underline-offset:.2em}
 .project-film details p{margin-top:.75em;color:var(--ink)}
@@ -224,13 +273,13 @@ footer{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 40px;borde
 .decision-tiles{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:clamp(22px,3vw,40px)}
 .decision-steps li,.decision-tiles li{border-top:3px solid var(--marigold);padding-top:14px}
 .decision-steps li{counter-increment:stage}
-.decision-steps li::before{content:counter(stage,decimal-leading-zero);display:block;color:var(--indigo);margin-bottom:8px;font:600 .8125rem/1 var(--sans);letter-spacing:.07em}
+.decision-steps li::before{content:counter(stage,decimal-leading-zero);display:block;color:var(--indigo);margin-bottom:8px;font:600 .875rem/1 var(--sans);letter-spacing:.07em}
 .decision-figure h3{font-size:clamp(1.4rem,1.9vw,1.75rem);font-stretch:84%;line-height:1.08}
 .decision-figure li p{margin-top:8px;max-width:56ch;font-size:1.0625rem;line-height:1.55}
 .decision-table{width:100%;border-collapse:collapse;margin:22px 0 0;font-size:1.0625rem}
 .decision-table caption{text-align:left;padding:0 0 10px;font-family:var(--sans);color:var(--muted);font-size:.9375rem}
 .decision-table :is(th,td){padding:12px 18px 12px 0;text-align:left;vertical-align:top;border-top:1px solid var(--line)}
-.decision-table thead th{font:500 .8125rem/1.35 var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--muted);border-top:1px solid var(--rule)}
+.decision-table thead th{font:500 .875rem/1.35 var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--muted);border-top:1px solid var(--rule)}
 .decision-table tbody th{width:26%;font-family:var(--sans);font-weight:550}
 .decision-figure .plates{margin-top:var(--gap)}
 /* Pages Dhwani designed for her PDF portfolio, shown whole */
@@ -259,6 +308,19 @@ footer{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 40px;borde
 .dark-head .project-head a:hover{color:var(--marigold)}
 .dark-head .project-head h1{color:var(--marigold)}
 .boards + .boards{margin-top:0}
+/* Boards of different shapes can sit in equal boxes so their rows line up. */
+.boards.even .plates{grid-template-columns:repeat(3,minmax(0,1fr))}
+.boards.even .plate img,.boards.even .plates:has(.plate:nth-child(2)) .plate img,.boards.even .plates:has(.plate:nth-child(2)) .plate:last-child:nth-child(odd) img{aspect-ratio:16 / 10;height:auto;object-fit:contain}
+/* A long gallery that stays closed until the reader opens it */
+.folded summary{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px 24px;cursor:pointer;list-style:none}
+.folded summary::-webkit-details-marker{display:none}
+.folded summary h2{margin-bottom:0}
+.fold-label{font-family:var(--sans);font-weight:500;color:var(--indigo);border-bottom:1px solid var(--line)}
+.fold-label::after{content:" +"}
+.folded details[open] .fold-label::after{content:" −"}
+.when-open,.folded details[open] .when-closed{display:none}
+.folded details[open] .when-open{display:inline}
+.folded details[open] summary{margin-bottom:22px}
 .boards.wide .plates{grid-template-columns:1fr}
 
 /* Timeline */
@@ -266,13 +328,13 @@ footer{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 40px;borde
 .timeline h2{font-size:clamp(2.6rem,6vw,5.5rem);font-stretch:76%;font-weight:650;margin-bottom:clamp(18px,2.4vw,32px)}
 .timeline ol{columns:2;column-gap:clamp(30px,6vw,96px)}
 .timeline li{break-inside:avoid;display:grid;grid-template-columns:minmax(7.5em,.34fr) minmax(0,1fr);column-gap:16px;padding:11px 0;border-top:1px solid var(--line);font-family:var(--sans);font-size:1.0625rem;line-height:1.35}
-.time-when{color:var(--indigo);font-size:.8125rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase;padding-top:.3em}
+.time-when{color:var(--indigo);font-size:.875rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase;padding-top:.3em}
 .time-what{font-weight:550}
 .time-what a{text-decoration:none;border-bottom:1px solid var(--line)}
 .time-what a:hover{border-bottom-color:var(--indigo)}
 .time-where{grid-column:2;color:var(--muted)}
 
-.file-kind{font-size:.75rem;border:1px solid currentColor;padding:1px 5px;margin-left:4px}
+.file-kind{font-size:.8125rem;border:1px solid currentColor;padding:1px 5px;margin-left:4px}
 
 /* A note to Dhwani, shown in the local preview only */
 .placeholder{display:flex;flex-direction:column;gap:6px;justify-content:center;min-height:150px;padding:18px;border:2px dashed var(--indigo);background:repeating-linear-gradient(-45deg,#27348b0d 0 10px,transparent 10px 20px);font-family:var(--sans);font-size:.9375rem;line-height:1.4;color:var(--indigo)}
@@ -292,8 +354,18 @@ footer{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 40px;borde
 #image-caption{max-width:86ch;font-family:var(--sans);font-size:.9375rem;line-height:1.45;margin:10px 8px 6px}
 #image-caption a{margin-left:.35em;color:var(--indigo);font-weight:500;white-space:nowrap}
 
+@media(min-width:901px){.decision-steps.count-3{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:900px){
-  .hero{grid-template-columns:1fr}
+  /* Stacked, the photograph sits right under the headline and the biography follows it. */
+  .hero{grid-template-columns:1fr;row-gap:0}
+  .about-home{display:contents}
+  .hero-image{order:1;margin:22px 0 10px}
+  /* The sentence that says what she does stays with the headline. */
+  .hero :is(.about-lead,.intro,.bio),.about-home>p:not(.profession){order:2}
+  .hero h1 + .about-lead{order:0}
+  .off-clock{grid-template-columns:1fr}
+  .hero-grid ul{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:clamp(160px,42vw,320px)}
+  .boards.even .plates{grid-template-columns:repeat(2,minmax(0,1fr))}
   .notes ol{grid-template-columns:1fr}
   .chapter{grid-template-columns:1fr}
   .chapter-opening{position:static}
@@ -314,6 +386,27 @@ footer{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 40px;borde
   .identity{font-size:1.125rem;gap:9px}
   .masthead nav{gap:18px;font-size:1rem}
   .cards{grid-template-columns:1fr}
+  /* On a phone every logo shows whole: four in the first row and three centered under them. The photographs sit on one row that scrolls sideways. */
+  .collabs h2{text-align:center}
+  .collabs ul{display:flex;flex-wrap:wrap;justify-content:center;gap:18px 10px}
+  .collabs li{flex:0 0 calc((100% - 30px) / 4)}
+  .collab-logo{height:34px}
+  .collab-logo img{max-width:100%;max-height:34px}
+  /* The quotations keep to a few lines each: smaller type, the speaker on one line, no second line of context. */
+  .notes{padding-top:12px}
+  .notes h2{margin-bottom:14px}
+  .notes ol{gap:18px}
+  .notes li{padding-left:14px}
+  .note-text{font-size:1.0625rem;line-height:1.4}
+  .quote{margin-bottom:6px}
+  .quote .note-text{margin-bottom:8px}
+  .note-when{display:none}
+  .notes a{font-size:.9375rem}
+  .off-clock ul{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+  .off-clock li{flex:0 0 64%;scroll-snap-align:start}
+  .motion-switch{min-height:44px}
+  .boards.even .plates{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
   .plates,.decision-tiles,.decision-steps{grid-template-columns:1fr}
   .plates:has(.plate:nth-child(2)) .plate img{height:auto;max-height:320px}
   .process-steps,.process-steps:has(li:nth-child(3)){grid-auto-flow:row;grid-template-columns:1fr}

@@ -132,3 +132,36 @@ if (typeof dialog.showModal === "function") {
     }
   });
 }
+
+// Short silent loops: card pictures and project openers. Each plays only while it is in view. Readers who ask
+// for reduced motion begin with stills, and one switch on the page stops or starts them all.
+const films = Array.from(document.querySelectorAll("video[data-auto]"));
+if (films.length && "IntersectionObserver" in window) {
+  const switches = document.querySelectorAll(".motion-switch[data-films]");
+  const inView = new Set();
+  let moving = matchMedia("(prefers-reduced-motion: no-preference)").matches;
+  function sync(film) {
+    if (moving && inView.has(film)) film.play().catch(() => {});
+    else film.pause();
+  }
+  function apply() {
+    films.forEach(sync);
+    for (const button of switches) button.textContent = moving ? "Pause motion" : "Play motion";
+  }
+  const watcher = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) inView.add(entry.target);
+      else inView.delete(entry.target);
+      sync(entry.target);
+    }
+  }, {threshold: 0.2});
+  films.forEach(film => watcher.observe(film));
+  for (const button of switches) {
+    button.hidden = false;
+    button.addEventListener("click", () => {
+      moving = !moving;
+      apply();
+    });
+  }
+  apply();
+}
