@@ -221,3 +221,40 @@ if (quoteRow && quoteRow.children.length > 1) {
     }, {threshold: 0.6}).observe(quoteRow);
   }
 }
+
+// Motion while scrolling, kept quiet. Blocks below the first screen fade in and rise 10 px as the reader reaches them,
+// once, and blocks that arrive together follow one another. Nothing is hidden unless this code is running, and it does
+// not run for readers who ask for reduced motion. A block that is already on screen, or in a closed fold or an
+// unselected tab, is left alone.
+if ("IntersectionObserver" in window && matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+  const wide = matchMedia("(min-width: 621px)").matches;
+  const blocks = document.querySelectorAll([
+    ".hero .about-lead ~ .about-lead", ".hero .collabs", wide ? ".notes li" : ".notes ol", ".work-heading",
+    ".chapter-opening", ".entry", ".earlier h4", ".earlier li", ".off-clock-head", wide ? ".off-clock li" : ".off-clock ul",
+    ".project-facts", ".stats > div", ".journal-copy", ".plates > *", ".process > h2", ".figure-overview",
+    ".process-steps > li", ".decision-figure > h2", ".decision-steps > li", ".decision-tiles > li", ".board-note",
+    ".decision-table", ".case-navigation", ".theme > h2", ".sketch"
+  ].join(","));
+  const arrivals = new IntersectionObserver(entries => {
+    const arriving = entries.filter(entry => entry.isIntersecting).map(entry => entry.target);
+    const where = new Map(arriving.map(block => [block, block.getBoundingClientRect()]));
+    arriving.sort((a, b) => where.get(a).top - where.get(b).top || where.get(a).left - where.get(b).left);
+    arriving.forEach((block, index) => {
+      const delay = Math.min(index, 5) * 0.07;
+      arrivals.unobserve(block);
+      block.style.setProperty("--d", delay + "s");
+      block.classList.add("arrive-go");
+      block.classList.remove("arrive-wait");
+      setTimeout(() => {
+        block.classList.remove("arrive-go");
+        block.style.removeProperty("--d");
+      }, (delay + 0.8) * 1000);
+    });
+  }, {rootMargin: "0px 0px -6% 0px"});
+  for (const block of blocks) {
+    if (block.getBoundingClientRect().top > window.innerHeight && !block.closest("details:not([open]), [hidden]")) {
+      block.classList.add("arrive-wait");
+      arrivals.observe(block);
+    }
+  }
+}

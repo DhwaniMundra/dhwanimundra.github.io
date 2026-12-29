@@ -498,9 +498,33 @@ footer{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 40px;borde
 }
 /* The name in Hindi joins the bar when the phone is wide enough for it. */
 @media(max-width:423px){.masthead .name-other{display:none}}
+/* Motion, kept quiet. As the reader scrolls, each block below the first screen fades in and rises 10 px, once, and
+   blocks that arrive together follow one another. site.js marks the blocks, so without it nothing is ever hidden. The
+   opening of a page arrives the same way on load, in four beats. An enlarged picture, a chosen tab and an opened fold
+   fade in, and an arrow moves 3 px when its link is pointed at. Readers who ask for reduced motion get the page as it is. */
+.arrive-wait{opacity:0;translate:0 10px}
+.arrive-go{transition:opacity .6s cubic-bezier(.23,1,.32,1) var(--d,0s),translate .6s cubic-bezier(.23,1,.32,1) var(--d,0s)}
+@keyframes arrive{from{opacity:0;translate:0 10px}}
+@keyframes appear{from{opacity:0}}
+@media(prefers-reduced-motion:no-preference){
+  .hero :is(.profession,h1),.project-title,.sketchbook-head{animation:arrive .6s cubic-bezier(.23,1,.32,1) backwards}
+  .hero .about-lead{animation:arrive .6s cubic-bezier(.23,1,.32,1) .06s backwards}
+  .hero-image,.project-head>.project-hero{animation:arrive .6s cubic-bezier(.23,1,.32,1) .14s backwards}
+  .hero .collabs,.project-facts{animation:arrive .6s cubic-bezier(.23,1,.32,1) .2s backwards}
+  #image-dialog[open]{animation:arrive .3s cubic-bezier(.23,1,.32,1)}
+  #image-dialog::backdrop{animation:appear .3s ease}
+  .has-choices .process-steps>li:not([hidden]),details[open]>:not(summary){animation:arrive .4s cubic-bezier(.23,1,.32,1)}
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  a>span[aria-hidden="true"]{display:inline-block;transition:translate .3s cubic-bezier(.23,1,.32,1)}
+  a:hover>span[aria-hidden="true"]{translate:3px 0}
+  a:is([href^="http"],[href^="mailto"]):hover>span[aria-hidden="true"]{translate:2px -2px}
+  .back-to-projects:hover>span[aria-hidden="true"]{translate:-3px 0}
+}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 @media print{
   .masthead nav,.zoom-mark,.placeholder{display:none}
+  .arrive-wait{opacity:1;translate:none}
   /* Printers leave out backgrounds, so the band's light text turns dark. */
   .hero{background:none;box-shadow:none;clip-path:none;color:var(--ink);--soft:var(--muted)}
   .hero .place,.statement em{color:inherit}
