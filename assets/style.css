@@ -95,22 +95,32 @@ h1 + .about-lead{margin-top:clamp(18px,2vw,26px)}
 .note-dots{display:none}
 
 /* Collaborations: a strip of its own under the opening band, on light grey, with the logos in their own colors. The
-   title sits on top and the logos are still. On a laptop they are one row that spans the strip: the two lists join
-   into a single line. From 1100 px down they are two rows, the second sitting between the logos of the first. Each
-   logo has a few small words under it. Nothing here moves. */
-.collabs{padding:14px 0 18px;background:var(--stone);box-shadow:0 0 0 100vmax var(--stone);clip-path:inset(0 -100vmax);--soft:var(--muted)}
+   title sits on top and the logos are still. They stay in one row that spans the strip for as long as they can: as
+   the screen narrows the logos get a little smaller and their words go onto two lines. Only on narrow screens
+   (720 px and under) do they split into two rows, the second sitting between the logos of the first. --lh is the
+   height of a logo. Nothing here moves. */
+.collabs{--lh:36px;padding:14px 0 18px;background:var(--stone);box-shadow:0 0 0 100vmax var(--stone);clip-path:inset(0 -100vmax);--soft:var(--muted)}
 .collabs h2{margin-bottom:12px;font-size:.875rem;font-weight:500;font-stretch:100%;letter-spacing:.07em;line-height:1.35;text-transform:uppercase;color:var(--soft)}
 .logo-rows{display:flex;align-items:flex-start;justify-content:space-between;gap:clamp(12px,2.4vw,40px)}
 .logo-row{display:contents}
 .logo-row li{flex:0 1 auto}
 .logo-row li>*{display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center;text-wrap:balance;text-decoration:none}
 /* A logo keeps its size; when a row is tight its words wrap instead. */
-.collab-logo{flex:none;display:flex;align-items:center;justify-content:center;height:36px}
-.collab-logo img{flex:none;width:min(124px,calc(36px*var(--r,3)));max-width:none;height:auto;max-height:36px}
+.collab-logo{flex:none;display:flex;align-items:center;justify-content:center;height:var(--lh)}
+.collab-logo img{flex:none;width:min(calc(var(--lh)*3.445),calc(var(--lh)*var(--r,3)));max-width:none;height:auto;max-height:var(--lh)}
 .collab-note{font-family:var(--sans);font-size:.8125rem;line-height:1.2;color:var(--soft)}
 .collabs a:hover{color:inherit}
 .collabs a:hover .collab-note{color:var(--indigo)}
+/* Squeezed: smaller logos, and two-part words break at their dot, which is left out. */
 @media(max-width:1100px){
+  .collabs{--lh:clamp(26px,calc(6px + 2.7vw),36px)}
+  .collab-note .dot{display:none}
+  .collab-note .after-dot{display:block;white-space:nowrap}
+}
+@media(max-width:860px){.collab-note{font-size:.75rem}}
+@media(max-width:780px){.logo-rows{gap:12px}}
+@media(max-width:720px){
+  .collabs{--lh:32px}
   .logo-rows{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
   .logo-row{display:flex;align-items:flex-start;justify-content:space-between;gap:clamp(12px,2.4vw,40px)}
   .logo-row + .logo-row{justify-content:space-around}
@@ -453,9 +463,6 @@ footer{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 40px;borde
   .collab-logo{height:clamp(22px,7.4vw,30px)}
   .collab-logo img{width:min(22vw,104px,calc(clamp(22px,7.4vw,30px)*var(--r,3)));max-height:clamp(22px,7.4vw,30px)}
   .collab-note{font-size:.75rem}
-  /* Two-part words break at their dot here, and the dot is left out. */
-  .collab-note .dot{display:none}
-  .collab-note .after-dot{display:block;white-space:nowrap}
   /* Case pages on a phone: smaller headings and reading text, so the opening fits in about one screen. */
   .project h1{font-size:2.25rem;margin:10px 0 14px}
   .project-summary{font-size:1.0625rem;line-height:1.45}
