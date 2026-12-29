@@ -134,10 +134,8 @@ if (typeof dialog.showModal === "function") {
 }
 
 // Short silent loops: card pictures and project openers. Each plays only while it is in view. Readers who ask for
-// reduced motion get stills. The page carries motion-on when motion was not refused, which also sets the strip of
-// logos on the homepage moving.
+// reduced motion get stills.
 const moving = matchMedia("(prefers-reduced-motion: no-preference)").matches;
-document.documentElement.classList.toggle("motion-on", moving);
 const films = Array.from(document.querySelectorAll("video[data-auto]"));
 if (films.length && moving && "IntersectionObserver" in window) {
   const watcher = new IntersectionObserver(entries => {
@@ -147,22 +145,6 @@ if (films.length && moving && "IntersectionObserver" in window) {
     }
   }, {threshold: 0.2});
   films.forEach(film => watcher.observe(film));
-}
-
-// The strip of logos moves only while it is on screen, so its first names are still there when the reader arrives.
-// For a keyboard reader it waits at its start, and the logo in focus is brought into view within it.
-const logoRun = document.querySelector(".logo-run");
-if (logoRun) {
-  if ("IntersectionObserver" in window) {
-    new IntersectionObserver(entries => {
-      for (const entry of entries) logoRun.classList.toggle("in-view", entry.isIntersecting);
-    }, {threshold: 0.6}).observe(logoRun);
-  } else {
-    logoRun.classList.add("in-view");
-  }
-  logoRun.addEventListener("focusin", event => {
-    requestAnimationFrame(() => event.target.scrollIntoView({block: "nearest", inline: "nearest"}));
-  });
 }
 
 // On a phone the quotations sit in one row that slides sideways. Dots say which one is in view. While the row is on
@@ -263,7 +245,7 @@ if (quoteRow && quoteRow.children.length > 1) {
 if ("IntersectionObserver" in window && matchMedia("(prefers-reduced-motion: no-preference)").matches) {
   const wide = matchMedia("(min-width: 621px)").matches;
   const blocks = document.querySelectorAll([
-    ".hero .about-lead ~ .about-lead", ".collabs h2", ".logo-run", wide ? ".notes li" : ".notes ol", ".work-heading",
+    ".hero .about-lead ~ .about-lead", ".collabs h2", ".logo-rows", wide ? ".notes li" : ".notes ol", ".work-heading",
     ".chapter-opening", ".entry", ".earlier h4", ".earlier li", ".off-clock-head", wide ? ".off-clock li" : ".off-clock ul",
     ".project-facts", ".stats > div", ".journal-copy", ".plates > *", ".process > h2", ".figure-overview",
     ".process-steps > li", ".decision-figure > h2", ".decision-steps > li", ".decision-tiles > li", ".board-note",
