@@ -161,7 +161,63 @@ if (films.length && "IntersectionObserver" in window) {
     button.addEventListener("click", () => {
       moving = !moving;
       apply();
+      document.dispatchEvent(new CustomEvent("motion", {detail: moving}));
     });
   }
   apply();
+}
+
+// On a phone the quotations sit in one row that slides sideways. Dots say which one is in view. While the row is on
+// screen it moves on by itself every few seconds, until the reader touches it. It stays still for readers who ask
+// for reduced motion or who press "Pause motion".
+const quoteRow = document.querySelector(".notes ol");
+if (quoteRow && quoteRow.children.length > 1) {
+  const cards = Array.from(quoteRow.children);
+  const dots = document.createElement("div");
+  dots.className = "note-dots";
+  dots.setAttribute("aria-hidden", "true");
+  cards.forEach(() => dots.append(document.createElement("span")));
+  quoteRow.before(dots);
+  const place = card => card.offsetLeft - cards[0].offsetLeft;
+  const slides = () => quoteRow.scrollWidth - quoteRow.clientWidth > 8;
+  let current = 0;
+  function mark() {
+    current = 0;
+    cards.forEach((card, index) => {
+      if (Math.abs(place(card) - quoteRow.scrollLeft) < Math.abs(place(cards[current]) - quoteRow.scrollLeft)) current = index;
+    });
+    Array.from(dots.children).forEach((dot, index) => dot.classList.toggle("on", index === current));
+  }
+  quoteRow.addEventListener("scroll", () => requestAnimationFrame(mark), {passive: true});
+  mark();
+  let allowed = matchMedia("(prefers-reduced-motion: no-preference)").matches;
+  let touched = false;
+  let inView = false;
+  let timer;
+  function plan() {
+    clearTimeout(timer);
+    if (allowed && inView && !touched) timer = setTimeout(step, 6000);
+  }
+  function step() {
+    if (!document.hidden && slides()) {
+      quoteRow.scrollTo({left: place(cards[(current + 1) % cards.length]), behavior: "smooth"});
+    }
+    plan();
+  }
+  for (const type of ["pointerdown", "touchstart", "wheel", "keydown", "focusin"]) {
+    quoteRow.addEventListener(type, () => {
+      touched = true;
+      plan();
+    }, {passive: true});
+  }
+  document.addEventListener("motion", event => {
+    allowed = event.detail;
+    plan();
+  });
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(entries => {
+      inView = entries[entries.length - 1].isIntersecting;
+      plan();
+    }, {threshold: 0.6}).observe(quoteRow);
+  }
 }

@@ -6,7 +6,7 @@
   padding: clamp(28px, 4vw, 56px) 0 clamp(24px, 3vw, 40px);
 }
 .sketchbook-head h1 {
-  font: italic 400 clamp(3.25rem, 8vw, 7.25rem)/1 var(--serif);
+  font: italic 400 clamp(2.5rem, 5vw, 4.5rem)/1 var(--serif);
   letter-spacing: -.045em;
 }
 .sketchbook-head p {

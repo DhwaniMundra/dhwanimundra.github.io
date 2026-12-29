@@ -46,7 +46,7 @@ h1,h2,h3,h4{font-family:var(--sans);font-weight:600;font-stretch:80%;line-height
 
 /* Homepage opening: a band in the site's ink, edge to edge. The headline is the first sentence of the biography.
    --soft is the quiet text color on the band (10.6:1 on ink). */
-.hero{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,2.5vw,36px) clamp(24px,5vw,80px);align-items:start;padding:clamp(34px,4.6vw,68px) 0 clamp(36px,4.6vw,66px);background:var(--ink);color:var(--paper);box-shadow:0 0 0 100vmax var(--ink);clip-path:inset(0 -100vmax);--soft:#c7c8d6}
+.hero{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,2.5vw,36px) clamp(24px,5vw,80px);align-items:start;padding:clamp(30px,3.6vw,52px) 0 clamp(28px,3.1vw,44px);background:var(--ink);color:var(--paper);box-shadow:0 0 0 100vmax var(--ink);clip-path:inset(0 -100vmax);--soft:#c7c8d6}
 .profession{color:var(--muted)}
 .hero h1{margin-top:14px;font-size:1rem}
 .greet{display:flex;align-items:center;gap:.3em;font-size:clamp(1.375rem,2vw,1.75rem)}
@@ -73,43 +73,49 @@ h1 + .about-lead{margin-top:clamp(18px,2vw,26px)}
 .place{display:block;color:var(--ink);margin-bottom:2px}
 .hero .place{color:var(--paper)}
 
-/* Homepage quotations, between the collaborations row and the Work title */
-.notes{border-top:1px solid var(--rule);margin-top:clamp(22px,3vw,40px);padding:16px 0 clamp(8px,1.4vw,18px)}
-.notes h2{font-size:.875rem;font-weight:500;font-stretch:100%;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-bottom:22px}
+/* Homepage quotations, between the opening band and the Work title. Each is a short card: the words, then the
+   speaker on a line, then the occasion and the link to the project sharing the last line. */
+.notes{border-top:1px solid var(--rule);margin-top:clamp(22px,3vw,40px);padding:16px 0 clamp(4px,1vw,12px)}
+.notes h2{font-size:.875rem;font-weight:500;font-stretch:100%;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
 .notes ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap) clamp(24px,4vw,64px)}
 .notes li{display:flex;flex-direction:column;align-items:flex-start;border-left:3px solid var(--marigold);padding-left:18px}
 .note-place{color:var(--indigo)}
-.note-text{font-style:italic;font-size:clamp(1.125rem,1.45vw,1.3125rem);line-height:1.45;margin:10px 0 14px}
-.quote .note-text{margin-top:0}
-.quote{margin:0 0 14px}
+.note-text{font-style:italic;font-size:clamp(1.0625rem,1.25vw,1.125rem);line-height:1.45;margin:10px 0 14px}
+.quote .note-text{margin:0 0 10px}
+.quote{flex:1;align-self:stretch;display:flex;flex-direction:column;margin:0}
 .quote blockquote{margin:0}
-.quote figcaption{display:flex;flex-direction:column;gap:2px}
-.note-when{font-family:var(--sans);font-size:.9375rem;color:var(--muted)}
+.quote figcaption{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 16px;margin-top:auto}
+.quote .note-place{flex:0 0 100%}
+.note-when{flex:1 1 auto;font-family:var(--sans);font-size:.9375rem;color:var(--muted)}
 .notes .placeholder{margin-top:var(--gap);min-height:0}
-.notes a{margin-top:auto;font-family:var(--sans);font-size:1rem;font-weight:500}
+.notes a{font-family:var(--sans);font-size:1rem;font-weight:500}
+.notes li>a{margin-top:auto}
+/* On a narrow laptop the three columns are too tight for the occasion and the link to share a line, so every card gives the link a line. */
+@media(min-width:901px) and (max-width:1319px){.note-when{flex-basis:100%}}
+.note-dots{display:none}
 
-/* Collaborations: one slim row of logos under the opening band, best known first. Seven equal cells, each logo
-   centered in the same box with a few words centered under it, so the row is even from edge to edge. */
-.collabs{padding:clamp(16px,1.8vw,22px) 0 clamp(14px,1.6vw,20px);border-bottom:1px solid var(--line)}
-.collabs h2{margin-bottom:14px;font-size:.875rem;font-weight:500;font-stretch:100%;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
-.collabs ul{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));align-items:start;gap:16px clamp(10px,1.6vw,24px)}
+/* Collaborations: one row of logos at the foot of the opening band, best known first. The logos sit straight on the
+   band, in versions made for a dark background, each centered in an equal cell with a few words under it. */
+.collabs{grid-column:1 / -1}
+.collabs h2{margin-bottom:12px;font-size:.875rem;font-weight:500;font-stretch:100%;letter-spacing:.07em;text-transform:uppercase;color:var(--soft)}
+.collabs ul{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));align-items:start;gap:14px clamp(8px,1.4vw,22px)}
 .collabs li>*{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;text-decoration:none}
 .collab-logo{display:flex;align-items:center;justify-content:center;width:100%;height:46px}
 .collab-logo img{width:auto;max-width:min(100%,128px);max-height:46px}
-.collab-note{font-family:var(--sans);font-size:.875rem;line-height:1.25;color:var(--muted)}
-.collabs a:hover .collab-note{color:var(--indigo)}
+.collab-note{font-family:var(--sans);font-size:.875rem;line-height:1.25;color:var(--soft)}
+.collabs a:hover .collab-note{color:var(--marigold)}
 
-/* Work index. It follows the opening band or the collaborations strip, so it keeps some paper above its rule. */
-.hero + .work,.collabs + .work,.notes + .work{margin-top:clamp(26px,3.4vw,48px)}
-/* The collaborations row already ends on a line, so the quotations under it need none of their own. */
-.collabs + .notes{border-top:0;margin-top:0}
+/* Work index. It follows the opening band or the quotations, so it keeps some paper above its rule. */
+.hero + .work,.notes + .work{margin-top:clamp(26px,3.4vw,48px)}
+/* Straight under the band, the quotations need no line of their own. */
+.hero + .notes{border-top:0;margin-top:0;padding-top:clamp(18px,2vw,26px)}
 .notes + .work .chapter:first-of-type{margin-top:clamp(14px,2vw,26px)}
 /* One switch stops or starts every silent loop on a page. It appears only when the page can run it. */
 .motion-switch{flex:none;padding:7px 2px;color:var(--indigo);background:none;border:0;border-bottom:1px solid var(--line);font:500 .9375rem/1.3 var(--sans);cursor:pointer}
 .motion-switch:hover{border-bottom-color:var(--indigo)}
 .chapter-opening .motion-switch{margin-top:14px}
 .work-heading{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px 28px;border-top:3px solid var(--rule);padding:16px 0 0}
-.work-heading h2{font-size:clamp(2.6rem,6vw,5.5rem);font-stretch:76%;font-weight:650}
+.work-heading h2{font-size:clamp(1.9rem,3.05vw,2.75rem);font-stretch:76%;font-weight:650}
 .chapter-index{display:flex;flex-wrap:wrap;gap:6px 22px;font-family:var(--sans);font-size:1rem}
 .chapter-index a{text-decoration:none;border-bottom:1px solid var(--line)}
 .chapter-index a:hover{border-bottom-color:var(--indigo)}
@@ -119,7 +125,7 @@ h1 + .about-lead{margin-top:clamp(18px,2vw,26px)}
 .chapter-body{grid-column:1 / -1;display:grid;grid-template-columns:subgrid;row-gap:var(--gap)}
 .chapter-opening{position:sticky;top:20px;align-self:start}
 .chapter-mark{color:var(--indigo);font-weight:600;margin-bottom:10px}
-.chapter h3{font-size:clamp(1.9rem,2.9vw,2.9rem);font-stretch:80%}
+.chapter h3{font-size:clamp(1.7rem,2.55vw,2.3rem);font-stretch:80%}
 .chapter-intro{margin-top:14px;font-size:1.0625rem;color:var(--muted);max-width:36ch}
 .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(34px,4vw,60px) clamp(22px,3vw,44px);align-items:start}
 .entry{display:block;text-decoration:none;min-width:0}
@@ -134,7 +140,7 @@ h1 + .about-lead{margin-top:clamp(18px,2vw,26px)}
 .thumb.film.fit video{object-fit:contain}
 .entry-meta{display:flex;flex-wrap:wrap;gap:2px 14px;margin-top:13px;color:var(--muted)}
 .entry-no{color:var(--indigo);font-weight:600}
-.entry h4{font-size:clamp(1.7rem,2.5vw,2.4rem);margin-top:6px;font-stretch:80%}
+.entry h4{font-size:clamp(1.5rem,2.15vw,1.95rem);margin-top:6px;font-stretch:80%}
 .entry h4{background:linear-gradient(var(--marigold),var(--marigold)) no-repeat 0 92%/0 .28em;display:inline;transition:background-size .25s ease}
 .entry:hover h4{background-size:100% .28em}
 .entry-line{margin-top:8px;max-width:46ch;font-size:1.0625rem;line-height:1.5}
@@ -157,7 +163,7 @@ h1 + .about-lead{margin-top:clamp(18px,2vw,26px)}
 
 /* Off the clock: three photographs at the foot of the homepage, laid out like a chapter */
 .off-clock{display:grid;grid-template-columns:minmax(0,.38fr) minmax(0,1fr);gap:var(--gap) clamp(28px,5vw,80px);border-top:1px solid var(--rule);margin-top:clamp(22px,3vw,40px);padding:clamp(26px,3.4vw,48px) 0 0}
-.off-clock h2{font-size:clamp(1.9rem,2.9vw,2.9rem);font-stretch:80%}
+.off-clock h2{font-size:clamp(1.9rem,3.05vw,2.75rem);font-stretch:80%}
 .off-clock-head p{margin-top:14px;max-width:34ch;font-size:1.0625rem;line-height:1.5;color:var(--muted)}
 .off-clock ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.7vw,26px)}
 .off-clock img{width:100%;aspect-ratio:4 / 5;object-fit:cover}
@@ -180,8 +186,8 @@ footer{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 40px;borde
 .project-title{grid-area:1 / 1;padding:clamp(22px,3.4vw,50px) 0 clamp(24px,3vw,44px)}
 .project-facts{grid-area:1 / 2;padding-bottom:clamp(24px,3vw,44px)}
 .project-head>.project-hero{grid-area:2 / 1 / 3 / -1;min-width:0}
-.project h1{font-size:clamp(2.8rem,7.4vw,7rem);font-stretch:76%;font-weight:650;line-height:.94;margin:14px 0 22px}
-.project-summary{font-size:clamp(1.1875rem,1.75vw,1.5rem);line-height:1.42;max-width:38ch}
+.project h1{font-size:clamp(2.5rem,5vw,4.5rem);font-stretch:76%;font-weight:650;line-height:.96;margin:14px 0 20px}
+.project-summary{font-size:clamp(1.125rem,1.55vw,1.375rem);line-height:1.42;max-width:38ch}
 .facts{display:grid;grid-template-columns:max-content minmax(0,1fr);font-family:var(--sans);font-size:1rem;line-height:1.45}
 .facts>div{display:contents}
 .facts dt,.facts dd{border-top:1px solid var(--line);padding:11px 0}
@@ -222,7 +228,7 @@ footer{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 40px;borde
 /* The numbers a project is known by, under its opening picture */
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:var(--gap) clamp(24px,4vw,64px);margin-bottom:clamp(26px,3.4vw,48px)}
 .stats>div{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:8px;border-top:3px solid var(--marigold);padding-top:12px}
-.stats dd{font-family:var(--sans);font-size:clamp(2.4rem,4.4vw,3.9rem);font-weight:650;font-stretch:78%;line-height:1}
+.stats dd{font-family:var(--sans);font-size:clamp(2.2rem,3.4vw,3.1rem);font-weight:650;font-stretch:78%;line-height:1}
 .stats dt{max-width:24ch;font-family:var(--sans);font-size:1rem;line-height:1.35;color:var(--muted)}
 .project-film details{margin-top:.4rem}
 .project-film summary{cursor:pointer;text-decoration:underline;text-underline-offset:.2em}
@@ -311,7 +317,7 @@ footer{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 40px;borde
 .next-project{text-decoration:none;text-align:right}
 .next-project span:first-child{display:block}
 .next-project span:first-child{color:var(--muted)}
-.next-project strong{font-size:clamp(1.5rem,2.4vw,2.2rem);font-weight:600;font-stretch:80%;line-height:1.1}
+.next-project strong{font-size:clamp(1.5rem,2.15vw,1.95rem);font-weight:600;font-stretch:80%;line-height:1.1}
 
 /* A project page in the colors of its own source: a full-width band behind the title */
 .themed .project-head{margin-top:18px}
@@ -387,6 +393,7 @@ footer{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 40px;borde
   /* The sentence that says what she does stays with the headline. */
   .hero :is(.about-lead,.intro,.bio),.about-home>p:not(.profession){order:2}
   .hero h1 + .about-lead{order:0}
+  .collabs{order:3;margin-top:26px}
   .off-clock{grid-template-columns:1fr}
   .hero-grid ul{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:clamp(160px,42vw,320px)}
   .boards.even .plates{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -411,11 +418,35 @@ footer{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 40px;borde
 @media(max-width:620px){
   body{font-size:1rem}
   .shell{width:calc(100% - 36px)}
-  .masthead{padding:16px 0 10px;flex-direction:column;gap:6px}
+  /* One thin bar on a phone: the name on the left, the pages on the right. If the pages ever outgrow the bar they wrap under the name. */
+  .masthead{padding:7px 0 6px;gap:0 16px}
   .identity{font-size:1.125rem;gap:9px}
-  .masthead nav{gap:18px;font-size:1rem}
+  .masthead nav{gap:16px;font-size:1rem}
+  .masthead nav a{position:relative}
+  .masthead nav a::after{content:"";position:absolute;inset:-7px -8px}
+  /* The opening on a phone holds what it holds on a laptop, in the same order, in one dark band about a screen and a
+     half tall. The first screen shows the job title on one quiet line, a smaller headline, the sentence under it and
+     the photograph with its caption. The rest of the biography and the logos follow, still on the band. The logos make
+     two rows, four and three, and the words under them are left to a screen reader. The photograph gives up height on
+     a short screen. */
+  .hero{padding:16px 0 26px}
+  .hero .profession{font-size:.875rem;font-weight:450;font-stretch:92%;letter-spacing:0;text-transform:none}
+  .hero h1{margin-top:8px}
+  .greet{font-size:1.125rem}
+  .statement{font-size:clamp(1.6rem,7.4vw,1.8rem)}
+  .hero h1 + .about-lead{margin-top:12px}
+  .hero-image{margin:18px 0 0}
+  .hero-frame img{height:min(72.3vw - 26px,max(170px,100svh - 300px));object-fit:cover}
+  .hero :is(.intro,.bio),.about-home>.about-lead ~ .about-lead{margin-top:16px;font-size:1rem;line-height:1.5}
+  .collabs{margin-top:24px}
+  .collabs h2{margin-bottom:14px;text-align:center}
+  .collab-note{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .collabs ul{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 12px}
+  .collabs li{flex:0 0 calc((100% - 36px) / 4)}
+  .collab-logo{height:32px}
+  .collab-logo img{max-width:100%;max-height:32px}
   /* Case pages on a phone: smaller headings and reading text, so the opening fits in about one screen. */
-  .project h1{font-size:2.5rem;margin:10px 0 14px}
+  .project h1{font-size:2.25rem;margin:10px 0 14px}
   .project-summary{font-size:1.0625rem;line-height:1.45}
   .facts,.built-with{font-size:.9375rem}
   .facts dt{padding-right:16px}
@@ -423,23 +454,29 @@ footer{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 40px;borde
   .journal-copy p,.decision-figure li p,.process-caption p,.has-choices .process-caption p{font-size:1rem;line-height:1.55}
   .process-caption h3,.decision-figure h3,.has-choices .process-caption h3{font-size:1.25rem}
   .photo-caption,.plate figcaption,.project-hero figcaption{font-size:.875rem}
-  .stats dd{font-size:2.2rem}
+  .stats dd{font-size:1.75rem}
   .next-project strong{font-size:1.375rem}
   .cards{grid-template-columns:1fr}
-  /* On a phone every logo shows whole: four in the first row and three centered under them. The photographs sit on one row that scrolls sideways. */
+  .work-heading h2,.off-clock h2{font-size:1.7rem}
+  /* On a phone the first chapter title comes straight after the Work title, so the list of chapters would only repeat it. */
+  .chapter-index{display:none}
+  .chapter h3{font-size:1.55rem}
+  .entry h4{font-size:1.4rem}
   .journal .journal-section .plates.phones{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .collabs h2{text-align:center}
-  .collabs ul{display:flex;flex-wrap:wrap;justify-content:center;gap:18px 10px}
-  .collabs li{flex:0 0 calc((100% - 30px) / 4)}
-  .collab-logo{height:34px}
-  .collab-logo img{max-width:100%;max-height:34px}
-  /* The quotations keep to a few lines each: smaller type, the speaker on one line, no second line of context. */
-  .notes{padding-top:12px}
-  .notes h2{margin-bottom:14px}
-  .notes ol{gap:18px}
-  .notes li{padding-left:14px}
-  .note-text{font-size:1.0625rem;line-height:1.4}
-  .quote{margin-bottom:6px}
+  /* The quotations share one row that slides sideways, one at a time, with the next one showing at the edge.
+     Dots beside the heading say which one is in view. Smaller type, the speaker on one line, no second line of context. */
+  .notes{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;padding-top:12px}
+  .notes h2,.note-dots{margin-bottom:12px}
+  .note-dots{display:flex;gap:7px}
+  .note-dots span{width:7px;height:7px;border-radius:50%;background:var(--line)}
+  .note-dots .on{background:var(--indigo)}
+  .notes ol{grid-column:1 / -1;display:flex;gap:14px;margin-right:-18px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
+  .notes ol::-webkit-scrollbar{display:none}
+  .notes ol::after{content:"";flex:0 0 calc(14% - 14px)}
+  .notes li{flex:0 0 86%;scroll-snap-align:start;padding-left:14px}
+  .notes .placeholder{grid-column:1 / -1}
+  .note-text{font-size:1rem;line-height:1.45}
+  .quote figcaption{row-gap:3px}
   .quote .note-text{margin-bottom:8px}
   .note-when{display:none}
   .notes a{font-size:.9375rem}
@@ -459,10 +496,14 @@ footer{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 40px;borde
   footer{grid-template-columns:1fr}
   .case-navigation{align-items:flex-end}
 }
+/* The name in Hindi joins the bar when the phone is wide enough for it. */
+@media(max-width:423px){.masthead .name-other{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 @media print{
   .masthead nav,.zoom-mark,.placeholder{display:none}
   /* Printers leave out backgrounds, so the band's light text turns dark. */
   .hero{background:none;box-shadow:none;clip-path:none;color:var(--ink);--soft:var(--muted)}
   .hero .place,.statement em{color:inherit}
+  /* The logos are drawn for the dark band, so on paper they print as plain black marks. */
+  .collab-logo img{filter:brightness(0)}
 }
