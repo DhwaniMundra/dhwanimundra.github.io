@@ -9,7 +9,7 @@
 :root{
   color-scheme:light;
   --ink:#15172b;--muted:#565869;--line:#cfcdc4;--rule:#15172b;
-  --paper:#fbfaf6;--wash:#f1efe8;--white:#fff;
+  --paper:#fbfaf6;--wash:#f1efe8;--stone:#e6e4de;--white:#fff;
   --indigo:#27348b;--marigold:#f4b11a;--accent:var(--indigo);--tint:var(--wash);
   --rad:0px;
   --serif:"Tiro",Georgia,"Times New Roman",serif;
@@ -94,13 +94,12 @@ h1 + .about-lead{margin-top:clamp(18px,2vw,26px)}
 @media(min-width:901px) and (max-width:1319px){.note-when{flex-basis:100%}}
 .note-dots{display:none}
 
-/* Collaborations: a slim strip of its own under the opening band, on the same dark ground. The logos pass slowly from
-   right to left in one line, each with a few small words under it, and the line repeats without a seam. It stops under the
+/* Collaborations: a slim strip of its own under the opening band, on light grey, with the logos in their own colors.
+   The logos pass slowly from right to left in one line, each with a few small words under it, and the line repeats without a seam. It stops under the
    pointer and waits at its start for a keyboard reader inside it. Without motion it is one line that can be pulled sideways. */
-.collabs{display:flex;align-items:center;gap:10px clamp(18px,2.4vw,36px);padding:14px 0 16px;border-top:1px solid rgb(255 255 255 / .16);background:var(--ink);color:var(--paper);box-shadow:0 0 0 100vmax var(--ink);clip-path:inset(0 -100vmax);--soft:#c7c8d6}
+.collabs{display:flex;align-items:center;gap:10px clamp(18px,2.4vw,36px);padding:14px 0 16px;background:var(--stone);box-shadow:0 0 0 100vmax var(--stone);clip-path:inset(0 -100vmax);--soft:var(--muted)}
 .collabs-head{display:contents}
 .collabs h2{flex:none;max-width:15em;font-size:.875rem;font-weight:500;font-stretch:100%;letter-spacing:.07em;line-height:1.35;text-transform:uppercase;color:var(--soft)}
-.collabs :focus-visible{outline-color:var(--marigold)}
 .logo-run{--gap:clamp(34px,3.6vw,56px);--lead:var(--gap);--fade:calc(var(--gap) - 6px);flex:1;min-width:0;display:flex;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(to right,transparent,#000 var(--fade),#000 calc(100% - var(--fade)),transparent);mask-image:linear-gradient(to right,transparent,#000 var(--fade),#000 calc(100% - var(--fade)),transparent)}
 .logo-run::-webkit-scrollbar{display:none}
 .logo-run ul{flex:none;display:flex;align-items:flex-start;gap:var(--gap);padding-right:var(--gap)}
@@ -112,7 +111,7 @@ h1 + .about-lead{margin-top:clamp(18px,2vw,26px)}
 .collab-logo img{width:min(124px,calc(36px*var(--r,3)));height:auto;max-height:36px}
 .collab-note{font-family:var(--sans);font-size:.8125rem;line-height:1.2;color:var(--soft)}
 .collabs a:hover{color:inherit}
-.collabs a:hover .collab-note{color:var(--marigold)}
+.collabs a:hover .collab-note{color:var(--indigo)}
 /* site.js sets motion-on when the reader has not asked for reduced motion, and in-view while the strip is on screen.
    The line waits at its start until the reader has had it in view for twelve seconds or so, then drifts slowly, so
    the first name stays whole for at least fifteen seconds and the next ones for longer. Off screen it stops. */
@@ -540,10 +539,8 @@ footer{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 40px;borde
   /* Printers leave out backgrounds, so the band's light text turns dark. */
   .hero{background:none;box-shadow:none;clip-path:none;color:var(--ink);--soft:var(--muted)}
   .hero .place,.statement em{color:inherit}
-  /* The logos are drawn for the dark band, so on paper they print as plain black marks. */
-  .collabs{background:none;box-shadow:none;clip-path:none;color:var(--ink);border-top-color:var(--line);--soft:var(--muted)}
+  .collabs{background:none;box-shadow:none;clip-path:none}
   .logo-run{overflow:visible;-webkit-mask-image:none;mask-image:none}
   .logo-run ul{flex-wrap:wrap;animation:none!important}
   .logo-run ul[aria-hidden]{display:none!important}
-  .collab-logo img{filter:brightness(0)}
 }
