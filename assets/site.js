@@ -133,44 +133,75 @@ if (typeof dialog.showModal === "function") {
   });
 }
 
-// Short silent loops: card pictures and project openers. Each plays only while it is in view. Readers who ask
-// for reduced motion begin with stills, and one switch on the page stops or starts them all.
+// Short silent loops: card pictures and project openers. Each plays only while it is in view. Readers who ask for
+// reduced motion get stills. The page carries motion-on when motion was not refused, which also sets the strip of
+// logos on the homepage moving.
+const moving = matchMedia("(prefers-reduced-motion: no-preference)").matches;
+document.documentElement.classList.toggle("motion-on", moving);
 const films = Array.from(document.querySelectorAll("video[data-auto]"));
-if (films.length && "IntersectionObserver" in window) {
-  const switches = document.querySelectorAll(".motion-switch[data-films]");
-  const inView = new Set();
-  let moving = matchMedia("(prefers-reduced-motion: no-preference)").matches;
-  function sync(film) {
-    if (moving && inView.has(film)) film.play().catch(() => {});
-    else film.pause();
-  }
-  function apply() {
-    films.forEach(sync);
-    for (const button of switches) button.textContent = moving ? "Pause motion" : "Play motion";
-  }
+if (films.length && moving && "IntersectionObserver" in window) {
   const watcher = new IntersectionObserver(entries => {
     for (const entry of entries) {
-      if (entry.isIntersecting) inView.add(entry.target);
-      else inView.delete(entry.target);
-      sync(entry.target);
+      if (entry.isIntersecting) entry.target.play().catch(() => {});
+      else entry.target.pause();
     }
   }, {threshold: 0.2});
   films.forEach(film => watcher.observe(film));
-  for (const button of switches) {
-    button.hidden = false;
-    button.addEventListener("click", () => {
-      moving = !moving;
-      apply();
-      document.dispatchEvent(new CustomEvent("motion", {detail: moving}));
-    });
-  }
-  apply();
+}
+
+// For a keyboard reader the strip of logos waits at its start. This brings the logo in focus into view within it.
+const logoRun = document.querySelector(".logo-run");
+if (logoRun) {
+  logoRun.addEventListener("focusin", event => {
+    requestAnimationFrame(() => event.target.scrollIntoView({block: "nearest", inline: "nearest"}));
+  });
 }
 
 // On a phone the quotations sit in one row that slides sideways. Dots say which one is in view. While the row is on
 // screen it moves on by itself every few seconds, until the reader touches it. It stays still for readers who ask
-// for reduced motion or who press "Pause motion".
+// for reduced motion.
 const quoteRow = document.querySelector(".notes ol");
+
+// The quotations differ in length, and each speaker sits right under the words. Where the cards sit side by side, a
+// shorter quotation is set a little larger, up to a quarter, when that brings it level with the tallest one. If it
+// cannot, it keeps the common size and the spare room stays at the foot of its card.
+const sayings = Array.from(document.querySelectorAll(".notes .quote"));
+if (sayings.length > 1) {
+  const words = sayings.map(saying => saying.querySelector(".note-text"));
+  const height = saying => Array.from(saying.children).reduce((sum, part) => sum + part.offsetHeight, 0);
+  function even() {
+    words.forEach(text => text.style.removeProperty("font-size"));
+    if (Math.abs(sayings[0].getBoundingClientRect().top - sayings[1].getBoundingClientRect().top) > 2) return;
+    const tallest = Math.max(...sayings.map(height));
+    sayings.forEach((saying, index) => {
+      if (tallest - height(saying) < 5) return;
+      const base = parseFloat(getComputedStyle(words[index]).fontSize);
+      let low = base;
+      let high = base * 1.25;
+      for (let turn = 0; turn < 9; turn++) {
+        const size = (low + high) / 2;
+        words[index].style.fontSize = size + "px";
+        if (height(saying) <= tallest) low = size;
+        else high = size;
+      }
+      // A little under the last size that fitted, so that rounding cannot add a line.
+      words[index].style.fontSize = Math.floor((low - 0.1) * 10) / 10 + "px";
+      if (height(saying) > tallest || tallest - height(saying) > 5) words[index].style.removeProperty("font-size");
+    });
+  }
+  let waiting;
+  window.addEventListener("resize", () => {
+    clearTimeout(waiting);
+    waiting = setTimeout(even, 150);
+  });
+  window.addEventListener("load", even);
+  if (document.fonts) {
+    document.fonts.ready.then(even);
+    document.fonts.addEventListener("loadingdone", even);
+  }
+  even();
+}
+
 if (quoteRow && quoteRow.children.length > 1) {
   const cards = Array.from(quoteRow.children);
   const dots = document.createElement("div");
@@ -190,13 +221,12 @@ if (quoteRow && quoteRow.children.length > 1) {
   }
   quoteRow.addEventListener("scroll", () => requestAnimationFrame(mark), {passive: true});
   mark();
-  let allowed = matchMedia("(prefers-reduced-motion: no-preference)").matches;
   let touched = false;
   let inView = false;
   let timer;
   function plan() {
     clearTimeout(timer);
-    if (allowed && inView && !touched) timer = setTimeout(step, 6000);
+    if (moving && inView && !touched) timer = setTimeout(step, 6000);
   }
   function step() {
     if (!document.hidden && slides()) {
@@ -210,10 +240,6 @@ if (quoteRow && quoteRow.children.length > 1) {
       plan();
     }, {passive: true});
   }
-  document.addEventListener("motion", event => {
-    allowed = event.detail;
-    plan();
-  });
   if ("IntersectionObserver" in window) {
     new IntersectionObserver(entries => {
       inView = entries[entries.length - 1].isIntersecting;
@@ -229,7 +255,7 @@ if (quoteRow && quoteRow.children.length > 1) {
 if ("IntersectionObserver" in window && matchMedia("(prefers-reduced-motion: no-preference)").matches) {
   const wide = matchMedia("(min-width: 621px)").matches;
   const blocks = document.querySelectorAll([
-    ".hero .about-lead ~ .about-lead", ".hero .collabs", wide ? ".notes li" : ".notes ol", ".work-heading",
+    ".hero .about-lead ~ .about-lead", ".collabs h2", ".logo-run", wide ? ".notes li" : ".notes ol", ".work-heading",
     ".chapter-opening", ".entry", ".earlier h4", ".earlier li", ".off-clock-head", wide ? ".off-clock li" : ".off-clock ul",
     ".project-facts", ".stats > div", ".journal-copy", ".plates > *", ".process > h2", ".figure-overview",
     ".process-steps > li", ".decision-figure > h2", ".decision-steps > li", ".decision-tiles > li", ".board-note",
