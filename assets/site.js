@@ -149,9 +149,17 @@ if (films.length && moving && "IntersectionObserver" in window) {
   films.forEach(film => watcher.observe(film));
 }
 
-// For a keyboard reader the strip of logos waits at its start. This brings the logo in focus into view within it.
+// The strip of logos moves only while it is on screen, so its first names are still there when the reader arrives.
+// For a keyboard reader it waits at its start, and the logo in focus is brought into view within it.
 const logoRun = document.querySelector(".logo-run");
 if (logoRun) {
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(entries => {
+      for (const entry of entries) logoRun.classList.toggle("in-view", entry.isIntersecting);
+    }, {threshold: 0.6}).observe(logoRun);
+  } else {
+    logoRun.classList.add("in-view");
+  }
   logoRun.addEventListener("focusin", event => {
     requestAnimationFrame(() => event.target.scrollIntoView({block: "nearest", inline: "nearest"}));
   });
